@@ -1,0 +1,31 @@
+scenario,case,mode,median,min,max,unit
+S1,"batch 1, context 32",eager,4.9068,4.6382,5.0358,ms/token
+S1,"batch 1, context 32",compiled,2.9270,2.8524,3.0303,ms/token
+S1,"batch 1, context 256",eager,7.8055,7.4255,8.3917,ms/token
+S1,"batch 1, context 256",compiled,2.1177,1.9626,2.3615,ms/token
+S2,"batch 1, context 2048",eager,9.8211,9.3808,10.1136,ms/token
+S2,"batch 1, context 2048",compiled,15.5326,15.4764,15.9197,ms/token
+S2,"batch 16, context 2048",eager,42.1041,40.6493,42.4359,ms/token
+S2,"batch 16, context 2048",compiled,42.1065,40.3083,75.2394,ms/token
+S3,prompt 512,eager,52.2281,50.9686,52.5324,ms to first token
+S3,prompt 512,compiled,51.8888,50.7418,54.1383,ms to first token
+S3,prompt 2048,eager,248.5683,241.1926,253.4346,ms to first token
+S3,prompt 2048,compiled,241.5306,239.8112,244.3175,ms to first token
+S4,"N 512, full causal",eager,0.3826,0.3776,0.4155,ms
+S4,"N 512, full causal",compiled,0.4569,0.4415,0.5907,ms
+S4,"N 512, window 128",eager,0.4684,0.4652,0.4972,ms
+S4,"N 512, window 128",compiled,0.6734,0.5896,0.8022,ms
+S4,"N 1024, full causal",eager,0.7468,0.7118,0.7909,ms
+S4,"N 1024, full causal",compiled,1.0019,0.9554,1.0453,ms
+S4,"N 1024, window 128",eager,1.4190,1.3850,1.5010,ms
+S4,"N 1024, window 128",compiled,1.6633,1.6161,1.7283,ms
+S4,"N 2048, full causal",eager,2.7615,2.6484,3.2648,ms
+S4,"N 2048, full causal",compiled,3.5652,3.4524,3.6285,ms
+S4,"N 2048, window 128",eager,6.3217,6.1814,6.4196,ms
+S4,"N 2048, window 128",compiled,6.6733,6.5300,6.8407,ms
+S5,"top-p 0.9, vocab 1024, batch 1",eager,0.3914,0.3435,0.4421,ms
+S5,"top-p 0.9, vocab 1024, batch 1",compiled,0.2831,0.2500,0.3818,ms
+S5,"top-p 0.9, vocab 1024, batch 64",eager,0.5539,0.3829,0.9034,ms
+S5,"top-p 0.9, vocab 1024, batch 64",compiled,0.2956,0.2844,0.3506,ms
+S6,"HF tokenizers BPE, vocab 1024, 2.1 MB",cpu,1342.5845,1312.4599,1348.6839,ms
+S7,"16 clients, prompt 64, 64 new tokens",eager,2853.4206,2705.6774,2940.2533,tokens/s

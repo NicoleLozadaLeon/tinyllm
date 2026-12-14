@@ -1,0 +1,10 @@
+name, driver_version, memory.total [MiB], clocks.max.sm [MHz]
+Tesla T4, 580.82.07, 15360 MiB, 1590 MHz
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.31.10
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz
+torch 2.14.1+cu130 cuda 13.0
+Mon Dec 14 08:26:51 PM UTC 2026

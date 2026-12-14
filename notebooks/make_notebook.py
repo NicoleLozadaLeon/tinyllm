@@ -123,25 +123,38 @@ python bench_torch.py --trained $E/trained/model.pt --scale $E/scale_1024x12/mod
 cd $REPO
 TINYLLM_REF=start_random,trained,scale_512x6,scale_1024x12,scale_1024x12_w128 TINYLLM_CPU_MAX_PROMPT=128 \\
     ./build-gpu/test_reference | tee $DRIVE/results/test_reference.txt | grep -v "^PASS" """),
-    ("md", "## H10 · Our benchmarks (each writes results/bench_*.csv and, with --scenario, the scoreboard)"),
+    ("md", "## H10-0 · Before measuring again after a kernel change (run once)\n"
+           "Moves the old CSVs to `results/archive_<date>/` and copies back only the CPU rows (the CPU code did "
+           "not change), so H10 measures only the GPU. Skip it the very first time."),
+    ("code", """%%bash
+R=$DRIVE/results; A=$R/archive_$(date +%Y%m%d_%H%M); mkdir -p $A
+mv $R/bench_*.csv $R/scoreboard_ours.csv $A/ 2>/dev/null
+for f in bench_kernels.csv bench_prefill.csv bench_decode.csv; do
+  if [ -f $A/$f ]; then awk -F, 'NR == 1 || $2 ~ /^cpu/' $A/$f > $R/$f; fi
+done
+ls $A; wc -l $R/bench_*.csv"""),
+    ("md", "## H10 · Our benchmarks (each writes results/bench_*.csv and, with --scenario, the scoreboard)\n"
+           "`CPU=\"\"` keeps the CPU rows that H10-0 copied back; `CPU=cpu-mt` measures the CPU again (about 40 min more)."),
     ("code", """%%bash
 cd $REPO
 E=$DRIVE/export; R=$DRIVE/results; B=./build-gpu; SB="--scoreboard $R/scoreboard_ours.csv"
+CPU=""   # "" = keep the CPU rows of H10-0; cpu-mt = measure the CPU again
+ALL="--impls ${CPU:+cpu-seq,cpu-mt,}gpu-naive,gpu-opt"
 rm -f $R/scoreboard_ours.csv
 # 6.2.1 kernel by kernel (+ S4 attention, S5 sampling)
-$B/bench_kernels --only layernorm,linear,gelu,conv --sizes 1,8,32,128,512,2048 --d 1024 --csv $R/bench_kernels.csv
+$B/bench_kernels --only layernorm,linear,gelu,conv --sizes 1,8,32,128,512,2048 --d 1024 $ALL --csv $R/bench_kernels.csv
 $B/bench_kernels --only attention --sizes 512,1024,2048 --d 1024 --heads 16 --windows 0,128 \\
-    --impls cpu-mt,gpu-naive,gpu-opt --runs 10 --csv $R/bench_kernels.csv --scenario-scoreboard $R/scoreboard_ours.csv
-$B/bench_kernels --only attention-decode --sizes 128,512,2048 --d 1024 --heads 16 --batch 16 --csv $R/bench_kernels.csv
-$B/bench_kernels --only sample --sizes 1,64 --csv $R/bench_kernels.csv --scenario-scoreboard $R/scoreboard_ours.csv
+    --impls ${CPU:+cpu-mt,}gpu-naive,gpu-opt --runs 10 --csv $R/bench_kernels.csv --scenario-scoreboard $R/scoreboard_ours.csv
+$B/bench_kernels --only attention-decode --sizes 128,512,2048 --d 1024 --heads 16 --batch 16 $ALL --csv $R/bench_kernels.csv
+$B/bench_kernels --only sample --sizes 1,64 $ALL --csv $R/bench_kernels.csv --scenario-scoreboard $R/scoreboard_ours.csv
 # 6.2.2 prefill (+ S3)
-for impl in cpu-mt gpu-naive gpu-opt; do
+for impl in $CPU gpu-naive gpu-opt; do
   $B/bench_prefill --weights $E/trained/weights.bin --impl $impl --prompts 32,128,256 --csv $R/bench_prefill.csv
   $B/bench_prefill --weights $E/scale_1024x12/weights.bin --impl $impl --prompts 32,128,512,2048 \\
       --runs $([ $impl = cpu-mt ] && echo 3 || echo 10) --csv $R/bench_prefill.csv --scenario S3 $SB
 done
 # 6.2.3 decode (+ S1, S2), with and without KV cache, with and without window
-for impl in cpu-mt gpu-naive gpu-opt; do
+for impl in $CPU gpu-naive gpu-opt; do
   $B/bench_decode --weights $E/trained/weights.bin --impl $impl --contexts 32,256 --batch 1 --top-p 0.9 \\
       --csv $R/bench_decode.csv --scenario S1 $SB
 done
@@ -160,14 +173,56 @@ cd $REPO
 E=$DRIVE/export; R=$DRIVE/results; B=./build-gpu; SB="--scoreboard $R/scoreboard_ours.csv"
 # 6.2.4 batching and 6.2.6 concurrency (+ S7)
 $B/bench_server --weights $E/trained/weights.bin --impl gpu-opt --max-batch 1,4,16,64 --clients 16 --requests 4 \\
-    --top-p 0.9 --csv $R/bench_server.csv
+    --top-p 0.9 --runs 10 --csv $R/bench_server.csv
 $B/bench_server --weights $E/trained/weights.bin --impl gpu-opt --max-batch 16 --clients 1,4,16 --requests 4 \\
-    --metrics atomic,mutex --top-p 0.9 --csv $R/bench_server.csv
+    --metrics atomic,mutex --top-p 0.9 --runs 10 --csv $R/bench_server.csv
 $B/bench_server --weights $E/trained/weights.bin --impl gpu-opt --max-batch 16 --clients 16 --requests 1 \\
-    --top-p 0.9 --scenario S7 $SB
+    --top-p 0.9 --runs 10 --scenario S7 $SB
 # 6.2.5 tokenizer (+ S6)
 $B/bench_tokenizer --corpus $DRIVE/data/corpus.txt --merges-list 256,512,768 --impls seq,mt,gpu --threads 2 \\
     --runs 3 --csv $R/bench_tokenizer.csv --scenario S6 $SB"""),
+    ("md", "## H10b · More measurements (each cell saves to Drive as it goes)\n"
+           "1) CPU-seq end to end and the CPU-mt thread sweep (trained model, about 15 min)"),
+    ("code", """%%bash
+cd $REPO
+E=$DRIVE/export; R=$DRIVE/results; B=./build-gpu
+# cpu-mt with --threads 1 is CPU-seq (the engine calls itself cpu-seq); threads 2 is already in H10
+for t in 1 4; do
+  $B/bench_prefill --weights $E/trained/weights.bin --impl cpu-mt --threads $t --prompts 32,128,256 --csv $R/bench_prefill.csv
+  $B/bench_decode --weights $E/trained/weights.bin --impl cpu-mt --threads $t --contexts 32,256 --batch 1 --top-p 0.9 \\
+      --csv $R/bench_decode.csv
+done
+$B/bench_kernels --only linear,attention --sizes 128,512 --d 1024 --heads 16 --windows 0 --impls cpu-mt --threads 4 \\
+    --runs 5 --csv $R/bench_kernels.csv
+$B/bench_tokenizer --corpus $DRIVE/data/corpus.txt --merges-list 256,512,768 --impls mt --threads 4 --runs 3 \\
+    --csv $R/bench_tokenizer.csv"""),
+    ("md", "2) CPU-seq prefill on the 1024x12 model (long: about 25 min; prompt 2048 takes 3 min per run)"),
+    ("code", """%%bash
+cd $REPO
+E=$DRIVE/export; R=$DRIVE/results; B=./build-gpu
+$B/bench_prefill --weights $E/scale_1024x12/weights.bin --impl cpu-mt --threads 1 --prompts 32,128,512,2048 \\
+    --runs 3 --warmup 1 --csv $R/bench_prefill.csv"""),
+    ("md", "3) Prefill and decode against model size: 512x6, 768x6, 1024x6 (1024x12 is in H10)"),
+    ("code", """%%bash
+cd $REPO
+E=$DRIVE/export; R=$DRIVE/results; B=./build-gpu
+for m in 512x6 768x6 1024x6; do
+  for impl in gpu-naive gpu-opt; do
+    $B/bench_prefill --weights $E/scale_$m/weights.bin --impl $impl --prompts 32,128,512,2048 --csv $R/bench_prefill.csv
+    $B/bench_decode --weights $E/scale_$m/weights.bin --impl $impl --contexts 128,512,2048 --batch 1 --top-p 0.9 \\
+        --csv $R/bench_decode.csv
+  done
+  $B/bench_prefill --weights $E/scale_$m/weights.bin --impl cpu-mt --prompts 32,128,512 --runs 3 --warmup 1 \\
+      --csv $R/bench_prefill.csv
+done"""),
+    ("md", "4) GPU-opt one optimization at a time: the GEMM (naive, 16x16 tiles, corner turning, 64x64 + 4x4, "
+           "fused epilogue) and attention prefill (naive, flash v1 16 rows, flash v2 64 rows)"),
+    ("code", """%%bash
+cd $REPO
+R=$DRIVE/results; B=./build-gpu
+$B/bench_kernels --only linear-steps --sizes 128,512,2048 --d 1024 --runs 10 --csv $R/bench_steps.csv
+$B/bench_kernels --only attention-steps --sizes 512,1024,2048 --d 1024 --heads 16 --windows 0,128 --runs 10 \\
+    --csv $R/bench_steps.csv"""),
     ("md", "## H11 · Figures and scoreboard"),
     ("code", """%%bash
 cd $REPO
@@ -189,6 +244,21 @@ ncu --set full --kernel-name regex:gemm --launch-count 3 -o $N/gemm_opt --force-
 for tool in memcheck racecheck synccheck initcheck; do
   compute-sanitizer --tool $tool --error-exitcode 1 ./build-gpu/test_kernels | tail -2
 done"""),
+    ("md", "## H12b · nsys of PyTorch and the timeline figures (after H12)"),
+    ("code", """%%bash
+cd $REPO
+E=$DRIVE/export; N=$DRIVE/nsys
+# PyTorch eager (no torch.compile: its compiler threads would fill the timeline), S1 and S3
+(cd reference && nsys profile --trace=cuda,nvtx,osrt -o $N/torch_s1_s3 --force-overwrite true \\
+    python bench_torch.py --trained $E/trained/model.pt --scale $E/scale_1024x12/model.pt --device cuda \\
+    --only S1,S3 --no-compile --runs 3 --warmup 1)
+nsys stats --force-export=true -r cuda_gpu_kern_sum $N/torch_s1_s3.nsys-rep | head -30
+for f in one_request batch16 torch_s1_s3; do
+  nsys export --type sqlite --force-overwrite true -o $N/$f.sqlite $N/$f.nsys-rep > /dev/null
+done
+python tools/nsys_timeline.py $N/one_request.sqlite report/figures/nsys_one_request.png --title "1 request (serve_demo)"
+python tools/nsys_timeline.py $N/batch16.sqlite report/figures/nsys_batch16.png --title "batch 16 (serve_demo)"
+python tools/nsys_timeline.py $N/torch_s1_s3.sqlite report/figures/nsys_torch.png --title "PyTorch eager S1 + S3\""""),
     ("md", "## H13 · Demo (3 minutes)"),
     ("code", """!cd $REPO && ./build-gpu/serve_demo --weights $DRIVE/export/trained/weights.bin --merges $DRIVE/tokenizer/merges.txt \\
     --impl gpu-opt --clients 8 --requests 2 --max-batch 8 --max-new 64 --top-p 0.9 --period-ms 200"""),
@@ -216,5 +286,5 @@ notebook = {
     "nbformat_minor": 5,
 }
 path = pathlib.Path(__file__).with_name("tinyllm_colab.ipynb")
-path.write_text(json.dumps(notebook, indent=1, ensure_ascii=False), encoding="utf-8")
+path.write_text(json.dumps(notebook, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
 print(f"{len(CELLS)} cells -> {path}")

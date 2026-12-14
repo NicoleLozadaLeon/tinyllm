@@ -87,16 +87,16 @@ cp $DRIVE/tokenizer/merges_768.txt $DRIVE/tokenizer/merges.txt
 cd $REPO/reference
 pip -q install tokenizers
 RESUME=""; [ -f $DRIVE/runs/run1/ckpt.pt ] && RESUME="--resume"
-nohup python train.py --data $DRIVE/data --out $DRIVE/runs/run1 --vocab-size 1024 $RESUME \\
+nohup python -u train.py --data $DRIVE/data --out $DRIVE/runs/run1 --vocab-size 1024 --steps 750 $RESUME \\
     > $DRIVE/runs/run1.log 2>&1 &
 echo started"""),
-    ("code", "!tail -3 $DRIVE/runs/run1.log"),
+    ("code", "!tail -3 $DRIVE/runs/run1/losses.csv; tail -3 $DRIVE/runs/run1.log; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader"),
     ("md", "## H7 · Exports (random ones at once; trained when the training ends)"),
     ("code", """%%bash
 cd $REPO/reference
 E=$DRIVE/export
 python export.py --format > $E/FORMAT.txt
-nohup bash -c '
+PYTHONUNBUFFERED=1 nohup bash -c '
 export_one() { python export.py "$@" && python ref_to_txt.py "${@: -1}/reference.json" "${@: -1}/reference.txt"; }
 export_one --random --out '$E'/start_random
 for cfg in "512 6 8" "768 6 12" "1024 6 16" "1024 12 16"; do
@@ -183,7 +183,7 @@ nsys profile --stats=true --trace=cuda,nvtx -o $N/one_request --force-overwrite 
     ./build-gpu/serve_demo --weights $E/trained/weights.bin --merges $DRIVE/tokenizer/merges.txt --clients 1 --requests 1 --max-batch 1
 nsys profile --stats=true --trace=cuda,nvtx -o $N/batch16 --force-overwrite true \\
     ./build-gpu/serve_demo --weights $E/trained/weights.bin --merges $DRIVE/tokenizer/merges.txt --clients 16 --requests 1 --max-batch 16
-nsys stats --report cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,nvtx_sum $N/batch16.nsys-rep | head -80
+nsys stats --force-export=true -r cuda_gpu_kern_sum -r nvtx_sum $N/batch16.nsys-rep | head -60
 ncu --set full --kernel-name regex:gemm --launch-count 3 -o $N/gemm_opt --force-overwrite \\
     ./build-gpu/bench_kernels --only linear --sizes 2048 --impls gpu-opt --runs 1 --warmup 0 || echo "ncu failed: use the manual bandwidth / FLOP/s"
 for tool in memcheck racecheck synccheck initcheck; do

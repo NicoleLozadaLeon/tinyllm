@@ -3,7 +3,9 @@
 //   ./build-gpu/bench_kernels --only linear,attention --sizes 1,8,32,128,512,2048 --d 1024 \
 //       --impls cpu-seq,cpu-mt,gpu-naive,gpu-opt --runs 10 --csv results/bench_kernels.csv
 // Ops: layernorm, linear (shapes qkv, proj, fc1, fc2, unembed), gelu, conv, attention (prefill,
-// size = sequence length), attention-decode (size = context, --batch), sample (size = batch).
+// size = sequence length), attention-decode (size = context, --batch), sample (size = batch),
+// linear-steps (the GEMM one optimization at a time: naive, 16x16 tiles, corner turning, 64x64 + 4x4, fused epilogue),
+// attention-steps (naive, flash v1 with 16 query rows per block, flash v2 with 64 rows and register tiles).
 // --scenario-scoreboard FILE also writes S4 (attention) and S5 (sample) in the bench_torch format.
 #include <algorithm>
 #include <cmath>
@@ -45,8 +47,10 @@ class Bench {
   // times fn(impl) for every implementation and writes the rows
   void run(const std::string& op, const std::string& caseName, long size,
            const std::function<RunTime(const std::string& impl)>& fn, const std::string& scenario = "",
-           const std::string& scenarioCase = "") {
-    for (const std::string& impl : args_.getList("impls", "cpu-seq,cpu-mt,gpu-naive,gpu-opt")) {
+           const std::string& scenarioCase = "", const std::vector<std::string>& implsOverride = {}) {
+    const std::vector<std::string> impls =
+        implsOverride.empty() ? args_.getList("impls", "cpu-seq,cpu-mt,gpu-naive,gpu-opt") : implsOverride;
+    for (const std::string& impl : impls) {
       if (impl.rfind("gpu", 0) == 0 && gpuIsEmulated() && size > args_.getInt("emulation-max", 64)) continue;
       std::vector<double> total, kernel;
       for (int i = 0; i < warmup_ + runs_; ++i) {
@@ -146,6 +150,22 @@ int main(int argc, char** argv) {
           });
         }
       }
+      if (wants("linear-steps")) {   // GPU-opt one optimization at a time (gpuLinearStep), fc1 + GELU and fc2 + residual
+        const char* stepNames[kLinearSteps] = {"gpu-s0-naive", "gpu-s1-tiled16", "gpu-s2-corner-turning",
+                                               "gpu-s3-regtile64", "gpu-s4-fused-epilogue"};
+        const std::vector<std::string> steps(stepNames, stepNames + kLinearSteps);
+        const struct { const char* name; int in, out, epilogue; } shapes[] = {
+            {"fc1+gelu", d, 4 * d, 1}, {"fc2+residual", 4 * d, d, 2}};
+        for (const auto& shape : shapes) {
+          const std::vector<float> W = randomVector(static_cast<size_t>(shape.out) * shape.in, 4, 0.02f);
+          const std::vector<float> b = randomVector(shape.out, 5, 0.02f);
+          const std::string label = std::string(shape.name) + " " + std::to_string(shape.in) + "x" + std::to_string(shape.out);
+          bench.run("linear-steps", label, n, [&](const std::string& impl) {
+            const int step = static_cast<int>(std::find(steps.begin(), steps.end(), impl) - steps.begin());
+            return Bench::fromGpu(gpuLinearStep(x.data(), W.data(), b.data(), n, shape.in, shape.out, y.data(), shape.epilogue, step));
+          }, "", "", steps);
+        }
+      }
       if (wants("gelu")) {
         const size_t count = static_cast<size_t>(n) * 4 * d;
         bench.run("gelu", "4d=" + std::to_string(4 * d), n, [&](const std::string& impl) {
@@ -176,6 +196,20 @@ int main(int argc, char** argv) {
               cpu::attention(q.data(), d, K.data(), V.data(), n, n, 0, heads, hd, window, out.data(), bench.pool(impl));
             });
           }, "S4", s4);
+        }
+      }
+      if (wants("attention-steps")) {   // naive -> flash v1 (16 rows) -> flash v2 (64 rows, register tiles)
+        const char* stepNames[kAttentionSteps] = {"gpu-s0-naive", "gpu-s1-flash16", "gpu-s2-flash64"};
+        const std::vector<std::string> steps(stepNames, stepNames + kAttentionSteps);
+        const size_t count = static_cast<size_t>(n) * d;
+        const std::vector<float> q = randomVector(count, 7), K = randomVector(count, 8), V = randomVector(count, 9);
+        std::vector<float> out(count);
+        for (int window : args.getInts("windows", "0,128")) {
+          const std::string label = "H" + std::to_string(heads) + " hd" + std::to_string(hd) + " w" + std::to_string(window);
+          bench.run("attention-steps", label, n, [&](const std::string& impl) {
+            const int step = static_cast<int>(std::find(steps.begin(), steps.end(), impl) - steps.begin());
+            return Bench::fromGpu(gpuAttentionPrefillStep(q.data(), K.data(), V.data(), n, heads, hd, window, out.data(), step));
+          }, "", "", steps);
         }
       }
       if (wants("attention-decode")) {

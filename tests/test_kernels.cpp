@@ -48,6 +48,29 @@ void testLinear(Variant v) {
   }
 }
 
+// the intermediate GEMM steps of bench_kernels --only linear-steps (shapes that are not multiples
+// of the 16 or 64 tiles, to cover the edges)
+void testLinearSteps() {
+  const struct { int rows, in, out; } shapes[] = {{5, 64, 48}, {17, 33, 70}, {70, 96, 130}};
+  for (const auto& s : shapes) {
+    const auto x = randomVector(s.rows * s.in, 14), W = randomVector(s.out * s.in, 15, 0.1f), b = randomVector(s.out, 16);
+    const auto y0 = randomVector(s.rows * s.out, 17);
+    for (int epilogue : {0, 1, 2}) {
+      std::vector<float> cpu(s.rows * s.out);
+      cpu::linear(x.data(), W.data(), b.data(), s.rows, s.in, s.out, cpu.data(), nullptr);
+      if (epilogue == 1) cpu::gelu(cpu.data(), cpu.size(), nullptr);
+      if (epilogue == 2) cpu::addInPlace(cpu.data(), y0.data(), cpu.size());
+      for (int step = 0; step < kLinearSteps; ++step) {
+        std::vector<float> gpu = y0;
+        gpuLinearStep(x.data(), W.data(), b.data(), s.rows, s.in, s.out, gpu.data(), epilogue, step);
+        expectClose(gpu, cpu, 1e-5f,
+                    "linear step " + std::to_string(step) + " " + std::to_string(s.rows) + "x" + std::to_string(s.in) +
+                        "->" + std::to_string(s.out) + " epilogue " + std::to_string(epilogue));
+      }
+    }
+  }
+}
+
 void testGeluAndConv() {
   auto x = randomVector(1000, 8, 2.f);
   std::vector<float> cpu = x;
@@ -73,6 +96,27 @@ void testAttentionPrefill(Variant v) {
       gpuAttentionPrefill(q.data(), K.data(), V.data(), n, heads, hd, window, gpu.data(), v);
       expectClose(gpu, cpu, 1e-5f, std::string("attention prefill ") + nameOf(v) + " n=" + std::to_string(n) +
                                        " window=" + std::to_string(window));
+    }
+  }
+}
+
+// flash attention v1 and v2 (v2 is Opt for heads <= 64; v1 is still used for larger heads), on
+// head sizes 32 and 64 and on more than one block of 64 queries
+void testAttentionSteps() {
+  for (int hd : {32, 64}) {
+    const int heads = 2, d = heads * hd;
+    for (int n : {1, 37, 70, 130}) {
+      for (int window : {0, 8, 100}) {
+        const auto q = randomVector(n * d, 18), K = randomVector(n * d, 19), V = randomVector(n * d, 20);
+        std::vector<float> cpu(n * d);
+        cpu::attention(q.data(), d, K.data(), V.data(), n, n, 0, heads, hd, window, cpu.data(), nullptr);
+        for (int step = 1; step < kAttentionSteps; ++step) {
+          std::vector<float> gpu(n * d);
+          gpuAttentionPrefillStep(q.data(), K.data(), V.data(), n, heads, hd, window, gpu.data(), step);
+          expectClose(gpu, cpu, 1e-5f, "attention step " + std::to_string(step) + " hd=" + std::to_string(hd) +
+                                           " n=" + std::to_string(n) + " window=" + std::to_string(window));
+        }
+      }
     }
   }
 }
@@ -126,6 +170,8 @@ int main() {
     testAttentionPrefill(v);
     testAttentionDecode(v);
   }
+  testLinearSteps();
+  testAttentionSteps();
   testGeluAndConv();
   testSampling();
   return check::failures();

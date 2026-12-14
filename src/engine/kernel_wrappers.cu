@@ -1,4 +1,5 @@
 #include <cstring>
+#include <stdexcept>
 #include <vector>
 
 #include "cuda_compat.h"
@@ -109,6 +110,39 @@ KernelTimes gpuLinear(const float* x, const float* W, const float* bias, int row
   return m.finish();
 }
 
+KernelTimes gpuLinearStep(const float* x, const float* W, const float* bias, int rows, int in, int out, float* y,
+                          int epilogue, int step) {
+  if (step < 0 || step > kLinearSteps - 1) throw std::invalid_argument("gpuLinearStep: step must be 0..4");
+  const size_t nx = static_cast<size_t>(rows) * in, nw = static_cast<size_t>(out) * in,
+               ny = static_cast<size_t>(rows) * out;
+  DeviceBuffer<float> dx(nx), dW(nw), db(out), dy(ny), dtmp(ny);
+  Measure m;
+  m.start();
+  dx.upload(x, nx);
+  dW.upload(W, nw);
+  if (bias) db.upload(bias, out);
+  if (epilogue == gpu::kAccumulate) dy.upload(y, ny);
+  const float* dbias = bias ? db.get() : nullptr;
+  m.kernelBegin();
+  if (step == 4) {   // the epilogue inside the GEMM
+    gpu::linearGemm64(dx.get(), dW.get(), dbias, rows, in, out, dy.get(), epilogue);
+  } else {           // steps 0-3: the product, then the epilogue as its own kernel
+    float* target = epilogue == gpu::kAccumulate ? dtmp.get() : dy.get();
+    if (step == 0) {
+      gpu::linearNaive(dx.get(), dW.get(), dbias, rows, in, out, target);
+    } else if (step == 3) {
+      gpu::linearGemm64(dx.get(), dW.get(), dbias, rows, in, out, target, gpu::kStore);
+    } else {
+      gpu::linearTiled16(dx.get(), dW.get(), dbias, rows, in, out, target, step == 2);
+    }
+    if (epilogue == gpu::kGelu) gpu::gelu(dy.get(), ny);
+    if (epilogue == gpu::kAccumulate) gpu::add(dy.get(), dtmp.get(), ny);
+  }
+  m.kernelEnd();
+  dy.download(y, ny);
+  return m.finish();
+}
+
 KernelTimes gpuGelu(float* x, size_t n) {
   DeviceBuffer<float> dx(n);
   Measure m;
@@ -150,6 +184,31 @@ KernelTimes gpuAttentionPrefill(const float* q, const float* K, const float* V, 
   m.kernelBegin();
   if (v == Variant::Naive) {   // context = n: K and V are [heads][n][headDim]
     gpu::attentionPrefillNaive(dq.get(), d, dK.get(), dV.get(), n, nHeads, headDim, n, window, scores.get(), dout.get());
+  } else {
+    gpu::attentionPrefillOpt(dq.get(), d, dK.get(), dV.get(), n, nHeads, headDim, n, window, dout.get());
+  }
+  m.kernelEnd();
+  dout.download(out, nq);
+  return m.finish();
+}
+
+KernelTimes gpuAttentionPrefillStep(const float* q, const float* K, const float* V, int n, int nHeads, int headDim,
+                                    int window, float* out, int step) {
+  if (step < 0 || step > kAttentionSteps - 1) throw std::invalid_argument("gpuAttentionPrefillStep: step must be 0..2");
+  const int d = nHeads * headDim;
+  const size_t nq = static_cast<size_t>(n) * d;
+  DeviceBuffer<float> dq(nq), dK(nq), dV(nq), dout(nq);
+  DeviceBuffer<float> scores(step == 0 ? static_cast<size_t>(nHeads) * n * n : 1);
+  Measure m;
+  m.start();
+  dq.upload(q, nq);
+  dK.upload(K, nq);
+  dV.upload(V, nq);
+  m.kernelBegin();
+  if (step == 0) {
+    gpu::attentionPrefillNaive(dq.get(), d, dK.get(), dV.get(), n, nHeads, headDim, n, window, scores.get(), dout.get());
+  } else if (step == 1) {
+    gpu::attentionPrefillFlash16(dq.get(), d, dK.get(), dV.get(), n, nHeads, headDim, n, window, dout.get());
   } else {
     gpu::attentionPrefillOpt(dq.get(), d, dK.get(), dV.get(), n, nHeads, headDim, n, window, dout.get());
   }

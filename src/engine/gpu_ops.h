@@ -46,7 +46,18 @@ void layerNormOpt(const float* x, const float* g, const float* b, int rows, int 
 // rows <= 4: one warp per output (GEMV); otherwise tiled GEMM 64x64x16 with 4x4 outputs per thread.
 // The epilogue fuses bias + GELU or bias + residual add.
 void linearOpt(const float* x, const float* W, const float* bias, int rows, int in, int out, float* y, int epilogue);
-// flash attention with online softmax; skips the key tiles outside the causal / window band
+// The intermediate steps of the GEMM, only for measuring one optimization at a time (no epilogue):
+// 16x16 shared-memory tiles, without (step 1) or with (step 2) corner turning of the W tile.
+void linearTiled16(const float* x, const float* W, const float* bias, int rows, int in, int out, float* y,
+                   bool cornerTurning);
+// the 64x64 GEMM of linearOpt for any number of rows (step 3 with kStore, step 4 with the epilogue)
+void linearGemm64(const float* x, const float* W, const float* bias, int rows, int in, int out, float* y,
+                  int epilogue);
+// flash attention with online softmax; skips the key tiles outside the causal / window band.
+// Opt: v2 (64 query rows per block, register tiles) for headDim <= 64, else v1.
+// Flash16: always v1 (16 query rows per block), kept to measure the step from v1 to v2.
+void attentionPrefillFlash16(const float* q, int qStride, const float* K, const float* V, int n, int nHeads,
+                             int headDim, int context, int window, float* out);
 void attentionPrefillOpt(const float* q, int qStride, const float* K, const float* V, int n, int nHeads, int headDim,
                          int context, int window, float* out);
 // one block per (request, head); 8 warps split the keys and merge their online-softmax states

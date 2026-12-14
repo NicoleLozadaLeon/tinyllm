@@ -1,0 +1,15 @@
+build*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# data and models live on Google Drive, not in git
+data/
+export/
+runs/
+*.bin
+*.pt
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+# never commit secrets (the GitHub token lives in Colab Secrets)
+.env

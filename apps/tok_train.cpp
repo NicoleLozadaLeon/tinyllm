@@ -2,6 +2,7 @@
 //   ./build/tok_train --corpus corpus.txt --merges 768 --impl seq|mt|gpu [--threads 2] --out merges.txt
 #include <cstdio>
 #include <exception>
+#include <stdexcept>
 
 #include "tinyllm/app_common.h"
 #include "tinyllm/tokenizer.h"

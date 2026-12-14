@@ -7,6 +7,7 @@
 #include <exception>
 #include <mutex>
 #include <thread>
+#include <utility>
 
 #include "tinyllm/app_common.h"
 #include "tinyllm/server.h"

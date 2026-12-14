@@ -54,11 +54,11 @@ L=$DRIVE/logs; mkdir -p $L
 { echo "commit $(git log -1 --format='%h %s')"; date -u; } > $L/build_cpu.txt
 cp $L/build_cpu.txt $L/build_gpu.txt
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release >> $L/build_cpu.txt 2>&1
-cmake --build build -j 2 >> $L/build_cpu.txt 2>&1 && echo "CPU BUILD OK" | tee -a $L/build_cpu.txt \\
-  || { echo "CPU BUILD FAILED" | tee -a $L/build_cpu.txt; grep -m 8 -B 2 -A 8 "error" $L/build_cpu.txt; }
+cmake --build build -j 2 -- -k >> $L/build_cpu.txt 2>&1 && echo "CPU BUILD OK" | tee -a $L/build_cpu.txt \\
+  || { echo "CPU BUILD FAILED" | tee -a $L/build_cpu.txt; grep "error" $L/build_cpu.txt | grep -v "^gmake" | sort -u | head -40; }
 cmake -S . -B build-gpu -DUSE_CUDA=ON -DCMAKE_BUILD_TYPE=Release >> $L/build_gpu.txt 2>&1
-cmake --build build-gpu -j 2 >> $L/build_gpu.txt 2>&1 && echo "GPU BUILD OK" | tee -a $L/build_gpu.txt \\
-  || { echo "GPU BUILD FAILED" | tee -a $L/build_gpu.txt; grep -m 8 -B 2 -A 8 "error" $L/build_gpu.txt; }"""),
+cmake --build build-gpu -j 2 -- -k >> $L/build_gpu.txt 2>&1 && echo "GPU BUILD OK" | tee -a $L/build_gpu.txt \\
+  || { echo "GPU BUILD FAILED" | tee -a $L/build_gpu.txt; grep "error" $L/build_gpu.txt | grep -v "^gmake" | sort -u | head -40; }"""),
     ("md", "## H4 · Build and test (CPU build, TSan, GPU build, compute-sanitizer)"),
     ("code", """%%bash
 cd $REPO

@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <exception>
+#include <stdexcept>
 
 #include "tinyllm/app_common.h"
 #include "tinyllm/tokenizer.h"

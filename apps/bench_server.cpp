@@ -73,16 +73,19 @@ int main(int argc, char** argv) {
           const double p50 = percentile(totalMs, 50), p95 = percentile(totalMs, 95);
           const double f50 = percentile(ttftMs, 50), f95 = percentile(ttftMs, 95);
           const double kvMB = maxBatch * engine->kvBytesPerSlot() / 1e6;
-          std::printf("%-9s metrics %-6s batch %3d clients %3d: %9.1f tokens/s  total p50 %8.1f p95 %8.1f ms  "
-                      "TTFT p50 %7.1f p95 %7.1f ms  KV %.1f MB\n",
-                      engine->name().c_str(), mode.c_str(), maxBatch, clients, t.median, p50, p95, f50, f95, kvMB);
+          std::printf("%-9s metrics %-6s batch %3d clients %3d: %9.1f tokens/s (min %.1f, max %.1f, %d runs)  "
+                      "total p50 %8.1f p95 %8.1f ms  TTFT p50 %7.1f p95 %7.1f ms  KV %.1f MB\n",
+                      engine->name().c_str(), mode.c_str(), maxBatch, clients, t.median, t.min, t.max, repeats, p50,
+                      p95, f50, f95, kvMB);
           std::fflush(stdout);
           if (!csv.empty()) {
             const std::string label = "batch " + std::to_string(maxBatch) + " metrics " + mode;
-            auto row = [&](const std::string& scope, double value, const std::string& unit) {
-              appendCsv(csv, {machineName(), engine->name(), "server", label, scope, clients, 1, 0, value, unit});
+            auto row = [&](const std::string& scope, double value, const std::string& unit, int run = 0) {
+              appendCsv(csv, {machineName(), engine->name(), "server", label, scope, clients, 1, run, value, unit});
             };
-            row("throughput", t.median, "tokens/s");
+            // one throughput row per run, so the plots and the report show the spread;
+            // the percentiles are over the requests of every run together
+            for (int rep = 0; rep < repeats; ++rep) row("throughput", throughput[rep], "tokens/s", rep);
             row("total-p50", p50, "ms");
             row("total-p95", p95, "ms");
             row("ttft-p50", f50, "ms");

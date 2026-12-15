@@ -2,66 +2,108 @@ bench,case,unit,impl,scope,threads,size,median,min,max,count
 attention,H16 hd64 w0,ms,cpu-mt,total,2,512,142.531,140.52,152.979,10
 attention,H16 hd64 w0,ms,cpu-mt,total,2,1024,705.7675,556.173,799.634,10
 attention,H16 hd64 w0,ms,cpu-mt,total,2,2048,2466.5299999999997,2288.51,3118.78,10
-attention,H16 hd64 w0,ms,gpu-naive,e2e,1,512,12.4612,9.10273,12.7092,10
-attention,H16 hd64 w0,ms,gpu-naive,e2e,1,1024,26.529,23.9582,32.2206,10
-attention,H16 hd64 w0,ms,gpu-naive,e2e,1,2048,88.3733,87.1868,90.3901,10
-attention,H16 hd64 w0,ms,gpu-naive,kernel,1,512,10.200299999999999,6.75498,10.2134,10
-attention,H16 hd64 w0,ms,gpu-naive,kernel,1,1024,21.7905,19.7172,27.1277,10
-attention,H16 hd64 w0,ms,gpu-naive,kernel,1,2048,79.37145,78.7281,82.1472,10
-attention,H16 hd64 w0,ms,gpu-opt,e2e,1,512,6.952814999999999,6.59276,7.38907,10
-attention,H16 hd64 w0,ms,gpu-opt,e2e,1,1024,17.09505,16.7447,17.3396,10
-attention,H16 hd64 w0,ms,gpu-opt,e2e,1,2048,56.40835,56.2363,56.9905,10
-attention,H16 hd64 w0,ms,gpu-opt,kernel,1,512,4.6566399999999994,4.22832,4.71002,10
-attention,H16 hd64 w0,ms,gpu-opt,kernel,1,1024,12.626149999999999,12.5827,12.7238,10
-attention,H16 hd64 w0,ms,gpu-opt,kernel,1,2048,48.1177,48.0525,48.4553,10
+attention,H16 hd64 w0,ms,cpu-mt,total,4,128,7.91515,7.48264,8.09747,5
+attention,H16 hd64 w0,ms,cpu-mt,total,4,512,123.276,116.935,142.686,5
+attention,H16 hd64 w0,ms,gpu-naive,e2e,1,512,7.18276,7.07426,7.95242,10
+attention,H16 hd64 w0,ms,gpu-naive,e2e,1,1024,23.94815,23.8415,32.5734,10
+attention,H16 hd64 w0,ms,gpu-naive,e2e,1,2048,87.1097,86.6554,90.8768,10
+attention,H16 hd64 w0,ms,gpu-naive,kernel,1,512,4.967454999999999,4.96464,4.97242,10
+attention,H16 hd64 w0,ms,gpu-naive,kernel,1,1024,19.724449999999997,19.7159,28.6798,10
+attention,H16 hd64 w0,ms,gpu-naive,kernel,1,2048,78.84465,78.7531,81.9987,10
+attention,H16 hd64 w0,ms,gpu-opt,e2e,1,512,2.6300749999999997,2.42902,2.96657,10
+attention,H16 hd64 w0,ms,gpu-opt,e2e,1,1024,5.2678,5.01797,5.85598,10
+attention,H16 hd64 w0,ms,gpu-opt,e2e,1,2048,12.0501,11.838,12.6837,10
+attention,H16 hd64 w0,ms,gpu-opt,kernel,1,512,0.39169600000000004,0.38656,0.510176,10
+attention,H16 hd64 w0,ms,gpu-opt,kernel,1,1024,1.23952,1.23126,1.24381,10
+attention,H16 hd64 w0,ms,gpu-opt,kernel,1,2048,4.328334999999999,4.32362,4.35101,10
 attention,H16 hd64 w128,ms,cpu-mt,total,2,512,55.21695,52.3231,73.7149,10
 attention,H16 hd64 w128,ms,cpu-mt,total,2,1024,113.7885,105.411,128.909,10
 attention,H16 hd64 w128,ms,cpu-mt,total,2,2048,223.9975,215.343,247.212,10
-attention,H16 hd64 w128,ms,gpu-naive,e2e,1,512,5.31725,5.18981,5.69076,10
-attention,H16 hd64 w128,ms,gpu-naive,e2e,1,1024,10.60755,10.3519,11.1056,10
-attention,H16 hd64 w128,ms,gpu-naive,e2e,1,2048,27.35265,25.4911,55.0264,10
-attention,H16 hd64 w128,ms,gpu-naive,kernel,1,512,3.036415,3.03059,3.04275,10
-attention,H16 hd64 w128,ms,gpu-naive,kernel,1,1024,6.281345,6.26282,6.28614,10
-attention,H16 hd64 w128,ms,gpu-naive,kernel,1,2048,19.2116,17.4861,42.019,10
-attention,H16 hd64 w128,ms,gpu-opt,e2e,1,512,4.41479,4.31488,4.63497,10
-attention,H16 hd64 w128,ms,gpu-opt,e2e,1,1024,7.9562100000000004,7.63731,8.8229,10
-attention,H16 hd64 w128,ms,gpu-opt,e2e,1,2048,17.4116,16.1057,20.0925,10
-attention,H16 hd64 w128,ms,gpu-opt,kernel,1,512,2.1671199999999997,2.15648,2.18778,10
-attention,H16 hd64 w128,ms,gpu-opt,kernel,1,1024,3.7150749999999997,3.69875,3.7208,10
-attention,H16 hd64 w128,ms,gpu-opt,kernel,1,2048,7.626015000000001,7.58195,7.7968,10
+attention,H16 hd64 w128,ms,gpu-naive,e2e,1,512,5.5911100000000005,5.49452,6.07097,10
+attention,H16 hd64 w128,ms,gpu-naive,e2e,1,1024,10.5076,10.1295,10.7554,10
+attention,H16 hd64 w128,ms,gpu-naive,e2e,1,2048,25.955350000000003,25.1211,29.101,10
+attention,H16 hd64 w128,ms,gpu-naive,kernel,1,512,3.361265,3.32224,3.39245,10
+attention,H16 hd64 w128,ms,gpu-naive,kernel,1,1024,6.2867999999999995,6.26877,6.29328,10
+attention,H16 hd64 w128,ms,gpu-naive,kernel,1,2048,18.1217,17.2924,20.1914,10
+attention,H16 hd64 w128,ms,gpu-opt,e2e,1,512,2.52106,2.32776,2.78144,10
+attention,H16 hd64 w128,ms,gpu-opt,e2e,1,1024,4.422174999999999,4.1863,4.69361,10
+attention,H16 hd64 w128,ms,gpu-opt,e2e,1,2048,8.79126,8.4016,11.1973,10
+attention,H16 hd64 w128,ms,gpu-opt,kernel,1,512,0.287424,0.280224,0.290528,10
+attention,H16 hd64 w128,ms,gpu-opt,kernel,1,1024,0.40656000000000003,0.403552,0.409632,10
+attention,H16 hd64 w128,ms,gpu-opt,kernel,1,2048,0.815552,0.81056,0.831264,10
 attention-decode,batch 16 H16,ms,cpu-mt,total,2,128,4.9198249999999994,4.13105,5.45321,10
 attention-decode,batch 16 H16,ms,cpu-mt,total,2,512,16.4979,14.8291,23.65,10
 attention-decode,batch 16 H16,ms,cpu-mt,total,2,2048,37.70035,34.9012,49.9738,10
 attention-decode,batch 16 H16,ms,cpu-seq,total,1,128,4.084235,2.94903,4.64664,10
 attention-decode,batch 16 H16,ms,cpu-seq,total,1,512,16.703899999999997,16.1302,18.5372,10
 attention-decode,batch 16 H16,ms,cpu-seq,total,1,2048,53.07385,51.8205,57.386,10
-attention-decode,batch 16 H16,ms,gpu-naive,e2e,1,128,6.376515,5.38833,10.2528,10
-attention-decode,batch 16 H16,ms,gpu-naive,e2e,1,512,21.585,20.1688,22.5198,10
-attention-decode,batch 16 H16,ms,gpu-naive,e2e,1,2048,65.6001,64.0153,73.3704,10
-attention-decode,batch 16 H16,ms,gpu-naive,kernel,1,128,0.11494399999999999,0.112992,0.12,10
-attention-decode,batch 16 H16,ms,gpu-naive,kernel,1,512,0.9345760000000001,0.88512,0.944448,10
-attention-decode,batch 16 H16,ms,gpu-naive,kernel,1,2048,2.079795,1.51754,3.59568,10
-attention-decode,batch 16 H16,ms,gpu-opt,e2e,1,128,6.570025,6.0639,8.37681,10
-attention-decode,batch 16 H16,ms,gpu-opt,e2e,1,512,20.7828,19.9622,21.7306,10
-attention-decode,batch 16 H16,ms,gpu-opt,e2e,1,2048,64.5304,63.3816,66.5474,10
-attention-decode,batch 16 H16,ms,gpu-opt,kernel,1,128,0.119808,0.116416,0.126944,10
-attention-decode,batch 16 H16,ms,gpu-opt,kernel,1,512,0.931632,0.929824,0.942048,10
-attention-decode,batch 16 H16,ms,gpu-opt,kernel,1,2048,1.388305,1.37142,1.41277,10
-bpe-compression,2168288 bytes,bytes/token,bpe,total,1,256,2.29524,2.29524,2.29524,1
-bpe-compression,2168288 bytes,bytes/token,bpe,total,1,512,2.71331,2.71331,2.71331,1
-bpe-compression,2168288 bytes,bytes/token,bpe,total,1,768,2.9932,2.9932,2.9932,1
-bpe-encode,2168288 bytes,ms,bpe-gpu,total,1,768,207.142,202.496,306.085,3
-bpe-encode,2168288 bytes,ms,bpe-mt,total,2,768,3944.43,3104.96,3973.72,3
-bpe-encode,2168288 bytes,ms,bpe-seq,total,1,768,1916.8,1909.85,2100.29,3
-bpe-train,2168288 bytes,ms,bpe-gpu,total,1,256,129.112,118.353,457.985,3
-bpe-train,2168288 bytes,ms,bpe-gpu,total,1,512,215.552,207.888,286.223,3
-bpe-train,2168288 bytes,ms,bpe-gpu,total,1,768,281.351,280.249,389.795,3
-bpe-train,2168288 bytes,ms,bpe-mt,total,2,256,2638.89,2627.56,3460.12,3
-bpe-train,2168288 bytes,ms,bpe-mt,total,2,512,6447.38,5218.11,6807.98,3
-bpe-train,2168288 bytes,ms,bpe-mt,total,2,768,7177.44,7139.94,9086.11,3
-bpe-train,2168288 bytes,ms,bpe-seq,total,1,256,2467.66,2119.2,3202.67,3
-bpe-train,2168288 bytes,ms,bpe-seq,total,1,512,3648.23,3468.15,3722.55,3
-bpe-train,2168288 bytes,ms,bpe-seq,total,1,768,4756.49,4632.82,6681.75,3
+attention-decode,batch 16 H16,ms,gpu-naive,e2e,1,128,5.40002,5.32547,5.89489,10
+attention-decode,batch 16 H16,ms,gpu-naive,e2e,1,512,20.04605,18.6332,25.1039,10
+attention-decode,batch 16 H16,ms,gpu-naive,e2e,1,2048,71.81370000000001,67.6671,74.1645,10
+attention-decode,batch 16 H16,ms,gpu-naive,kernel,1,128,0.113536,0.11088,0.118272,10
+attention-decode,batch 16 H16,ms,gpu-naive,kernel,1,512,0.389568,0.383744,0.44032,10
+attention-decode,batch 16 H16,ms,gpu-naive,kernel,1,2048,2.45451,2.08842,3.59674,10
+attention-decode,batch 16 H16,ms,gpu-opt,e2e,1,128,5.469965,5.04421,5.92842,10
+attention-decode,batch 16 H16,ms,gpu-opt,e2e,1,512,19.173299999999998,18.7117,20.3007,10
+attention-decode,batch 16 H16,ms,gpu-opt,e2e,1,2048,69.4219,62.8017,90.4643,10
+attention-decode,batch 16 H16,ms,gpu-opt,kernel,1,128,0.116688,0.114688,0.12288,10
+attention-decode,batch 16 H16,ms,gpu-opt,kernel,1,512,0.423488,0.372192,0.434688,10
+attention-decode,batch 16 H16,ms,gpu-opt,kernel,1,2048,1.67219,1.59837,1.84352,10
+attention-steps,H16 hd64 w0,ms,gpu-s0-naive,e2e,1,512,7.797485,7.14489,8.31545,10
+attention-steps,H16 hd64 w0,ms,gpu-s0-naive,e2e,1,1024,24.21885,23.6511,24.6969,10
+attention-steps,H16 hd64 w0,ms,gpu-s0-naive,e2e,1,2048,87.61105,86.6543,91.1447,10
+attention-steps,H16 hd64 w0,ms,gpu-s0-naive,kernel,1,512,4.9904,4.9841,4.99395,10
+attention-steps,H16 hd64 w0,ms,gpu-s0-naive,kernel,1,1024,19.5464,19.5425,19.5538,10
+attention-steps,H16 hd64 w0,ms,gpu-s0-naive,kernel,1,2048,79.51395,78.7627,81.9909,10
+attention-steps,H16 hd64 w0,ms,gpu-s1-flash16,e2e,1,512,6.317584999999999,5.63721,6.48157,10
+attention-steps,H16 hd64 w0,ms,gpu-s1-flash16,e2e,1,1024,17.41905,16.7155,18.9888,10
+attention-steps,H16 hd64 w0,ms,gpu-s1-flash16,e2e,1,2048,56.00775,55.8455,56.6473,10
+attention-steps,H16 hd64 w0,ms,gpu-s1-flash16,kernel,1,512,3.50267,3.47456,3.51338,10
+attention-steps,H16 hd64 w0,ms,gpu-s1-flash16,kernel,1,1024,12.64825,12.6325,12.6648,10
+attention-steps,H16 hd64 w0,ms,gpu-s1-flash16,kernel,1,2048,48.2088,48.1468,48.2733,10
+attention-steps,H16 hd64 w0,ms,gpu-s2-flash64,e2e,1,512,3.221935,2.46025,3.54068,10
+attention-steps,H16 hd64 w0,ms,gpu-s2-flash64,e2e,1,1024,5.6382650000000005,5.02252,5.9123,10
+attention-steps,H16 hd64 w0,ms,gpu-s2-flash64,e2e,1,2048,12.09515,11.8449,12.3119,10
+attention-steps,H16 hd64 w0,ms,gpu-s2-flash64,kernel,1,512,0.38944,0.38688,0.393056,10
+attention-steps,H16 hd64 w0,ms,gpu-s2-flash64,kernel,1,1024,1.228545,1.22611,1.23254,10
+attention-steps,H16 hd64 w0,ms,gpu-s2-flash64,kernel,1,2048,4.31048,4.3047,4.31706,10
+attention-steps,H16 hd64 w128,ms,gpu-s0-naive,e2e,1,512,5.191265,4.57131,5.49018,10
+attention-steps,H16 hd64 w128,ms,gpu-s0-naive,e2e,1,1024,10.711400000000001,10.0587,14.666,10
+attention-steps,H16 hd64 w128,ms,gpu-s0-naive,e2e,1,2048,25.8902,25.1228,26.6766,10
+attention-steps,H16 hd64 w128,ms,gpu-s0-naive,kernel,1,512,2.509905,2.50602,2.52538,10
+attention-steps,H16 hd64 w128,ms,gpu-s0-naive,kernel,1,1024,6.2714099999999995,6.25923,6.2807,10
+attention-steps,H16 hd64 w128,ms,gpu-s0-naive,kernel,1,2048,17.73275,17.326,18.8555,10
+attention-steps,H16 hd64 w128,ms,gpu-s1-flash16,e2e,1,512,4.47046,3.90883,5.09417,10
+attention-steps,H16 hd64 w128,ms,gpu-s1-flash16,e2e,1,1024,8.29814,7.39848,11.285,10
+attention-steps,H16 hd64 w128,ms,gpu-s1-flash16,e2e,1,2048,15.27915,15.1108,15.7217,10
+attention-steps,H16 hd64 w128,ms,gpu-s1-flash16,kernel,1,512,1.80483,1.80013,2.46938,10
+attention-steps,H16 hd64 w128,ms,gpu-s1-flash16,kernel,1,1024,3.723505,3.70621,3.74774,10
+attention-steps,H16 hd64 w128,ms,gpu-s1-flash16,kernel,1,2048,7.647325,7.5775,7.66566,10
+attention-steps,H16 hd64 w128,ms,gpu-s2-flash64,e2e,1,512,2.873275,2.37928,3.10734,10
+attention-steps,H16 hd64 w128,ms,gpu-s2-flash64,e2e,1,1024,5.34225,4.6899,7.62566,10
+attention-steps,H16 hd64 w128,ms,gpu-s2-flash64,e2e,1,2048,8.445195,8.32386,9.15943,10
+attention-steps,H16 hd64 w128,ms,gpu-s2-flash64,kernel,1,512,0.215616,0.21312,0.217984,10
+attention-steps,H16 hd64 w128,ms,gpu-s2-flash64,kernel,1,1024,0.405328,0.402272,0.407424,10
+attention-steps,H16 hd64 w128,ms,gpu-s2-flash64,kernel,1,2048,0.80544,0.80224,0.808672,10
+bpe-compression,2168288 bytes,bytes/token,bpe,total,1,256,2.29524,2.29524,2.29524,2
+bpe-compression,2168288 bytes,bytes/token,bpe,total,1,512,2.71331,2.71331,2.71331,2
+bpe-compression,2168288 bytes,bytes/token,bpe,total,1,768,2.9932,2.9932,2.9932,2
+bpe-encode,2168288 bytes,ms,bpe-gpu,total,1,768,222.221,214.366,289.562,3
+bpe-encode,2168288 bytes,ms,bpe-mt,total,2,768,2554.75,2503.04,4571.03,3
+bpe-encode,2168288 bytes,ms,bpe-mt,total,4,768,3279.56,2805.55,4488.69,3
+bpe-encode,2168288 bytes,ms,bpe-seq,total,1,768,1985.57,1980.0,2928.49,3
+bpe-train,2168288 bytes,ms,bpe-gpu,total,1,256,143.395,124.856,505.797,3
+bpe-train,2168288 bytes,ms,bpe-gpu,total,1,512,220.269,199.689,310.367,3
+bpe-train,2168288 bytes,ms,bpe-gpu,total,1,768,276.163,269.976,363.442,3
+bpe-train,2168288 bytes,ms,bpe-mt,total,2,256,2519.29,2495.21,3800.47,3
+bpe-train,2168288 bytes,ms,bpe-mt,total,2,512,5573.93,4669.84,6193.6,3
+bpe-train,2168288 bytes,ms,bpe-mt,total,2,768,6974.66,6938.34,8856.82,3
+bpe-train,2168288 bytes,ms,bpe-mt,total,4,256,3204.61,3135.06,4667.19,3
+bpe-train,2168288 bytes,ms,bpe-mt,total,4,512,6497.72,5684.55,6769.0,3
+bpe-train,2168288 bytes,ms,bpe-mt,total,4,768,10002.6,8025.85,10306.5,3
+bpe-train,2168288 bytes,ms,bpe-seq,total,1,256,2082.27,2058.99,3007.64,3
+bpe-train,2168288 bytes,ms,bpe-seq,total,1,512,3487.16,3417.3,3854.8,3
+bpe-train,2168288 bytes,ms,bpe-seq,total,1,768,4667.64,4655.06,6717.68,3
 conv,d1024 width 4,ms,cpu-mt,total,2,1,0.0062675000000000005,0.005703,0.006835,10
 conv,d1024 width 4,ms,cpu-mt,total,2,8,0.0732775,0.068613,0.146519,10
 conv,d1024 width 4,ms,cpu-mt,total,2,32,0.219341,0.135135,0.354252,10
@@ -74,54 +116,76 @@ conv,d1024 width 4,ms,cpu-seq,total,1,32,0.234238,0.18519,0.268696,10
 conv,d1024 width 4,ms,cpu-seq,total,1,128,1.21585,1.12653,2.86869,10
 conv,d1024 width 4,ms,cpu-seq,total,1,512,3.44612,2.75946,4.73859,10
 conv,d1024 width 4,ms,cpu-seq,total,1,2048,11.00375,9.87786,14.3173,10
-conv,d1024 width 4,ms,gpu-naive,e2e,1,1,0.0785825,0.065931,0.149861,10
-conv,d1024 width 4,ms,gpu-naive,e2e,1,8,0.10327800000000001,0.092243,0.116776,10
-conv,d1024 width 4,ms,gpu-naive,e2e,1,32,0.16019,0.143355,0.200317,10
-conv,d1024 width 4,ms,gpu-naive,e2e,1,128,0.415898,0.382118,0.950163,10
-conv,d1024 width 4,ms,gpu-naive,e2e,1,512,1.2240199999999999,1.15001,1.31022,10
-conv,d1024 width 4,ms,gpu-naive,e2e,1,2048,4.280025,4.1479,4.55223,10
-conv,d1024 width 4,ms,gpu-naive,kernel,1,1,0.01632,0.013248,0.059392,10
-conv,d1024 width 4,ms,gpu-naive,kernel,1,8,0.016416,0.014368,0.032768,10
-conv,d1024 width 4,ms,gpu-naive,kernel,1,32,0.016368,0.014304,0.022528,10
-conv,d1024 width 4,ms,gpu-naive,kernel,1,128,0.024352,0.022144,0.539424,10
-conv,d1024 width 4,ms,gpu-naive,kernel,1,512,0.028912,0.028192,0.08192,10
-conv,d1024 width 4,ms,gpu-naive,kernel,1,2048,0.16348800000000002,0.160768,0.17184,10
-conv,d1024 width 4,ms,gpu-opt,e2e,1,1,0.0827065,0.060098,0.104422,10
-conv,d1024 width 4,ms,gpu-opt,e2e,1,8,0.103176,0.08295,0.125687,10
-conv,d1024 width 4,ms,gpu-opt,e2e,1,32,0.15704800000000002,0.141105,0.204514,10
-conv,d1024 width 4,ms,gpu-opt,e2e,1,128,0.404798,0.391056,0.420224,10
-conv,d1024 width 4,ms,gpu-opt,e2e,1,512,1.28515,1.18272,2.51509,10
-conv,d1024 width 4,ms,gpu-opt,e2e,1,2048,4.177619999999999,3.88989,4.45006,10
-conv,d1024 width 4,ms,gpu-opt,kernel,1,1,0.016399999999999998,0.012288,0.018432,10
-conv,d1024 width 4,ms,gpu-opt,kernel,1,8,0.018175999999999998,0.012544,0.021856,10
-conv,d1024 width 4,ms,gpu-opt,kernel,1,32,0.015487999999999998,0.014304,0.022528,10
-conv,d1024 width 4,ms,gpu-opt,kernel,1,128,0.022896,0.0224,0.024736,10
-conv,d1024 width 4,ms,gpu-opt,kernel,1,512,0.032032000000000005,0.029216,0.0512,10
-conv,d1024 width 4,ms,gpu-opt,kernel,1,2048,0.16161599999999998,0.159968,0.16432,10
-decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,128,17.09695,16.9949,17.3654,10
-decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,512,17.4846,17.3833,17.7978,10
-decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,2048,18.8901,18.8182,19.2289,20
-decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,128,3.6168500000000003,3.59649,3.6387,10
-decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,512,3.9302400000000004,3.84119,4.13426,10
-decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,2048,5.81155,5.52249,7.16874,20
-decode,d1024 L12 H16 ctx2048 w0 batch 16,ms/token,gpu-naive,e2e,1,2048,118.785,117.144,120.236,10
-decode,d1024 L12 H16 ctx2048 w0 batch 16,ms/token,gpu-opt,e2e,1,2048,35.843900000000005,35.03,37.3848,10
-decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-naive,e2e,1,128,17.0655,16.953,17.291,10
-decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-naive,e2e,1,512,17.067349999999998,16.9779,17.1881,10
-decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-naive,e2e,1,2048,17.20225,17.0031,17.748,10
-decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-opt,e2e,1,128,3.556075,3.48545,3.7054,10
-decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-opt,e2e,1,512,3.57301,3.47709,3.81356,10
-decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-opt,e2e,1,2048,3.7170750000000004,3.51222,3.95394,10
+conv,d1024 width 4,ms,gpu-naive,e2e,1,1,0.0717565,0.059874,0.126934,10
+conv,d1024 width 4,ms,gpu-naive,e2e,1,8,0.089056,0.085212,0.119792,10
+conv,d1024 width 4,ms,gpu-naive,e2e,1,32,0.134772,0.130653,0.163077,10
+conv,d1024 width 4,ms,gpu-naive,e2e,1,128,0.4094015,0.365054,0.813798,10
+conv,d1024 width 4,ms,gpu-naive,e2e,1,512,1.189145,1.12399,3.17638,10
+conv,d1024 width 4,ms,gpu-naive,e2e,1,2048,4.0643899999999995,3.88663,4.49584,10
+conv,d1024 width 4,ms,gpu-naive,kernel,1,1,0.01512,0.010784,0.029632,10
+conv,d1024 width 4,ms,gpu-naive,kernel,1,8,0.016352,0.0152,0.018464,10
+conv,d1024 width 4,ms,gpu-naive,kernel,1,32,0.014064,0.011008,0.016544,10
+conv,d1024 width 4,ms,gpu-naive,kernel,1,128,0.01872,0.018304,0.024576,10
+conv,d1024 width 4,ms,gpu-naive,kernel,1,512,0.028784,0.026432,0.037888,10
+conv,d1024 width 4,ms,gpu-naive,kernel,1,2048,0.082032,0.08032,0.42128,10
+conv,d1024 width 4,ms,gpu-opt,e2e,1,1,0.079978,0.062209,0.109901,10
+conv,d1024 width 4,ms,gpu-opt,e2e,1,8,0.0896015,0.073583,0.111739,10
+conv,d1024 width 4,ms,gpu-opt,e2e,1,32,0.1508085,0.132072,0.179956,10
+conv,d1024 width 4,ms,gpu-opt,e2e,1,128,0.371723,0.349613,0.416378,10
+conv,d1024 width 4,ms,gpu-opt,e2e,1,512,1.20703,1.16076,1.31692,10
+conv,d1024 width 4,ms,gpu-opt,e2e,1,2048,4.103315,3.72552,4.32335,10
+conv,d1024 width 4,ms,gpu-opt,kernel,1,1,0.016368,0.01296,0.020512,10
+conv,d1024 width 4,ms,gpu-opt,kernel,1,8,0.015952,0.010784,0.019808,10
+conv,d1024 width 4,ms,gpu-opt,kernel,1,32,0.015536000000000001,0.01424,0.018208,10
+conv,d1024 width 4,ms,gpu-opt,kernel,1,128,0.018432,0.016384,0.020096,10
+conv,d1024 width 4,ms,gpu-opt,kernel,1,512,0.028976000000000002,0.028032,0.031104,10
+conv,d1024 width 4,ms,gpu-opt,kernel,1,2048,0.080672,0.079808,0.32224,10
+decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,128,17.135550000000002,16.9436,17.4521,10
+decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,512,17.4559,17.3384,17.8423,10
+decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,2048,18.93265,18.6911,19.4018,20
+decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,128,3.6164449999999997,3.45962,3.70144,10
+decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,512,4.125215,3.88893,4.56294,10
+decode,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,2048,5.96309,5.56883,7.26745,20
+decode,d1024 L12 H16 ctx2048 w0 batch 16,ms/token,gpu-naive,e2e,1,2048,124.01750000000001,122.464,125.081,10
+decode,d1024 L12 H16 ctx2048 w0 batch 16,ms/token,gpu-opt,e2e,1,2048,39.463300000000004,37.8211,41.9634,10
+decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-naive,e2e,1,128,17.1077,17.0069,17.6024,10
+decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-naive,e2e,1,512,17.127000000000002,16.961,17.4292,10
+decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-naive,e2e,1,2048,17.15115,16.9814,17.7059,10
+decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-opt,e2e,1,128,3.51851,3.45081,4.00971,10
+decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-opt,e2e,1,512,3.70798,3.55016,4.10853,10
+decode,d1024 L12 H16 ctx2048 w128 batch 1,ms/token,gpu-opt,e2e,1,2048,3.86837,3.59588,4.16443,10
+decode,d1024 L6 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,128,8.794705,8.75362,9.57841,10
+decode,d1024 L6 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,512,9.065294999999999,8.87973,9.85779,10
+decode,d1024 L6 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,2048,9.744475000000001,9.6754,10.5964,10
+decode,d1024 L6 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,128,1.79614,1.75536,2.56828,10
+decode,d1024 L6 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,512,2.3426549999999997,2.07552,2.60755,10
+decode,d1024 L6 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,2048,3.160915,2.9574,3.75776,10
 decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,cpu-mt,e2e,2,32,6.45784,4.99042,7.1804,10
 decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,cpu-mt,e2e,2,256,6.64928,5.24416,9.74279,10
-decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,gpu-naive,e2e,1,32,2.4385899999999996,2.37166,2.60001,10
-decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,gpu-naive,e2e,1,256,2.556325,2.47016,2.60438,10
-decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,gpu-opt,e2e,1,32,0.5207284999999999,0.472232,0.55153,10
-decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,gpu-opt,e2e,1,256,0.5829265,0.523427,0.625743,10
-decode-nocache,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,128,726.393,724.27,729.736,3
-decode-nocache,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,512,3114.32,3101.1,3120.72,3
-decode-nocache,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,128,29.3066,26.5948,30.4688,3
-decode-nocache,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,512,128.964,128.381,129.24,3
+decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,cpu-mt,e2e,4,32,9.807935,8.534,12.3417,10
+decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,cpu-mt,e2e,4,256,7.41915,6.29232,7.98822,10
+decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,cpu-seq,e2e,1,32,7.817375,7.51009,8.53586,10
+decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,cpu-seq,e2e,1,256,8.302575000000001,8.04881,8.69022,10
+decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,gpu-naive,e2e,1,32,2.415835,2.39859,2.85836,10
+decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,gpu-naive,e2e,1,256,2.5340100000000003,2.51913,3.83132,10
+decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,gpu-opt,e2e,1,32,0.5077735,0.493811,0.555629,10
+decode,d256 L6 H4 ctx256 w0 batch 1,ms/token,gpu-opt,e2e,1,256,0.5765865,0.551306,0.61385,10
+decode,d512 L6 H8 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,128,4.554155,4.53235,4.60995,10
+decode,d512 L6 H8 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,512,4.744285,4.72067,5.5952,10
+decode,d512 L6 H8 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,2048,5.46475,5.44203,5.49342,10
+decode,d512 L6 H8 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,128,0.819564,0.776229,0.832319,10
+decode,d512 L6 H8 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,512,0.990533,0.944861,1.02842,10
+decode,d512 L6 H8 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,2048,2.038175,1.88993,2.15126,10
+decode,d768 L6 H12 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,128,6.925235000000001,6.90274,6.99831,10
+decode,d768 L6 H12 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,512,7.14372,7.11431,7.26425,10
+decode,d768 L6 H12 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,2048,7.873675,7.85444,8.07898,10
+decode,d768 L6 H12 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,128,1.22899,1.19243,1.25181,10
+decode,d768 L6 H12 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,512,1.508095,1.45891,1.55114,10
+decode,d768 L6 H12 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,2048,2.523765,2.31885,2.91431,10
+decode-nocache,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,128,790.068,785.074,792.484,3
+decode-nocache,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-naive,e2e,1,512,3409.27,3398.78,3417.93,3
+decode-nocache,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,128,27.169,26.6409,29.6336,3
+decode-nocache,d1024 L12 H16 ctx2048 w0 batch 1,ms/token,gpu-opt,e2e,1,512,108.063,104.876,111.25,3
 gelu,4d=4096,ms,cpu-mt,total,2,1,0.140132,0.047562,0.200669,10
 gelu,4d=4096,ms,cpu-mt,total,2,8,1.2741950000000002,0.615794,1.75564,10
 gelu,4d=4096,ms,cpu-mt,total,2,32,1.484785,1.31787,2.66583,10
@@ -134,30 +198,30 @@ gelu,4d=4096,ms,cpu-seq,total,1,32,2.2142,1.84759,2.74382,10
 gelu,4d=4096,ms,cpu-seq,total,1,128,11.13335,10.544,14.3388,10
 gelu,4d=4096,ms,cpu-seq,total,1,512,27.860599999999998,26.9259,39.2407,10
 gelu,4d=4096,ms,cpu-seq,total,1,2048,162.643,157.276,179.38,10
-gelu,4d=4096,ms,gpu-naive,e2e,1,1,0.0662085,0.0557,0.07436,10
-gelu,4d=4096,ms,gpu-naive,e2e,1,8,0.129409,0.12143,0.425419,10
-gelu,4d=4096,ms,gpu-naive,e2e,1,32,0.34303300000000003,0.329281,0.439942,10
-gelu,4d=4096,ms,gpu-naive,e2e,1,128,1.00561,0.931718,2.56809,10
-gelu,4d=4096,ms,gpu-naive,e2e,1,512,3.663095,3.16662,4.69553,10
-gelu,4d=4096,ms,gpu-naive,e2e,1,2048,14.90175,14.7339,15.447,10
-gelu,4d=4096,ms,gpu-naive,kernel,1,1,0.015216,0.01264,0.02208,10
-gelu,4d=4096,ms,gpu-naive,kernel,1,8,0.012,0.007968,0.3128,10
-gelu,4d=4096,ms,gpu-naive,kernel,1,32,0.013568,0.010112,0.0208,10
-gelu,4d=4096,ms,gpu-naive,kernel,1,128,0.022288000000000002,0.019712,0.025568,10
-gelu,4d=4096,ms,gpu-naive,kernel,1,512,0.068992,0.065376,0.109216,10
-gelu,4d=4096,ms,gpu-naive,kernel,1,2048,0.325056,0.321216,0.334656,10
-gelu,4d=4096,ms,gpu-opt,e2e,1,1,0.06795,0.046093,0.116154,10
-gelu,4d=4096,ms,gpu-opt,e2e,1,8,0.128492,0.117129,0.161209,10
-gelu,4d=4096,ms,gpu-opt,e2e,1,32,0.35278750000000003,0.320197,0.368726,10
-gelu,4d=4096,ms,gpu-opt,e2e,1,128,0.975541,0.942265,1.72129,10
-gelu,4d=4096,ms,gpu-opt,e2e,1,512,3.5464,3.3681,4.00399,10
-gelu,4d=4096,ms,gpu-opt,e2e,1,2048,15.05985,14.6908,15.7889,10
-gelu,4d=4096,ms,gpu-opt,kernel,1,1,0.014464000000000001,0.00928,0.04816,10
-gelu,4d=4096,ms,gpu-opt,kernel,1,8,0.014367999999999999,0.007712,0.016896,10
-gelu,4d=4096,ms,gpu-opt,kernel,1,32,0.013184,0.009568,0.016352,10
-gelu,4d=4096,ms,gpu-opt,kernel,1,128,0.018928,0.017216,0.0232,10
-gelu,4d=4096,ms,gpu-opt,kernel,1,512,0.068016,0.06656,0.072288,10
-gelu,4d=4096,ms,gpu-opt,kernel,1,2048,0.32489599999999996,0.322816,0.3288,10
+gelu,4d=4096,ms,gpu-naive,e2e,1,1,0.06462,0.052492,0.090688,10
+gelu,4d=4096,ms,gpu-naive,e2e,1,8,0.113901,0.11288,0.146256,10
+gelu,4d=4096,ms,gpu-naive,e2e,1,32,0.33618950000000003,0.301527,0.371105,10
+gelu,4d=4096,ms,gpu-naive,e2e,1,128,0.9703170000000001,0.898515,1.61718,10
+gelu,4d=4096,ms,gpu-naive,e2e,1,512,3.391305,3.24379,3.6438,10
+gelu,4d=4096,ms,gpu-naive,e2e,1,2048,14.604600000000001,14.2091,16.8421,10
+gelu,4d=4096,ms,gpu-naive,kernel,1,1,0.014624000000000002,0.012288,0.017728,10
+gelu,4d=4096,ms,gpu-naive,kernel,1,8,0.013264,0.0088,0.01584,10
+gelu,4d=4096,ms,gpu-naive,kernel,1,32,0.011424,0.007776,0.0144,10
+gelu,4d=4096,ms,gpu-naive,kernel,1,128,0.014976,0.013248,0.01888,10
+gelu,4d=4096,ms,gpu-naive,kernel,1,512,0.07096,0.064576,0.07504,10
+gelu,4d=4096,ms,gpu-naive,kernel,1,2048,0.275296,0.27184,0.280384,10
+gelu,4d=4096,ms,gpu-opt,e2e,1,1,0.056115,0.042968,0.078458,10
+gelu,4d=4096,ms,gpu-opt,e2e,1,8,0.1271725,0.114337,0.162356,10
+gelu,4d=4096,ms,gpu-opt,e2e,1,32,0.3255295,0.307771,0.366396,10
+gelu,4d=4096,ms,gpu-opt,e2e,1,128,0.930123,0.889677,1.0083,10
+gelu,4d=4096,ms,gpu-opt,e2e,1,512,3.39685,3.07207,3.81937,10
+gelu,4d=4096,ms,gpu-opt,e2e,1,2048,14.80725,14.505,16.7771,10
+gelu,4d=4096,ms,gpu-opt,kernel,1,1,0.012992,0.006752,0.014368,10
+gelu,4d=4096,ms,gpu-opt,kernel,1,8,0.013216,0.008128,0.015296,10
+gelu,4d=4096,ms,gpu-opt,kernel,1,32,0.012784,0.00816,0.015104,10
+gelu,4d=4096,ms,gpu-opt,kernel,1,128,0.016512,0.011712,0.018976,10
+gelu,4d=4096,ms,gpu-opt,kernel,1,512,0.070048,0.066432,0.073056,10
+gelu,4d=4096,ms,gpu-opt,kernel,1,2048,0.27379200000000004,0.271712,0.277376,10
 layernorm,d1024,ms,cpu-mt,total,2,1,0.05386250000000001,0.014681,0.142136,10
 layernorm,d1024,ms,cpu-mt,total,2,8,0.0668365,0.047592,0.206335,10
 layernorm,d1024,ms,cpu-mt,total,2,32,0.2243005,0.129262,0.785154,10
@@ -170,294 +234,407 @@ layernorm,d1024,ms,cpu-seq,total,1,32,0.118364,0.099253,0.156844,10
 layernorm,d1024,ms,cpu-seq,total,1,128,0.49453349999999996,0.453866,0.576147,10
 layernorm,d1024,ms,cpu-seq,total,1,512,2.0526,1.76325,3.45648,10
 layernorm,d1024,ms,cpu-seq,total,1,2048,7.743595,7.5105,8.56156,10
-layernorm,d1024,ms,gpu-naive,e2e,1,1,0.0864615,0.075644,0.212625,10
-layernorm,d1024,ms,gpu-naive,e2e,1,8,0.0987185,0.0783,0.112155,10
-layernorm,d1024,ms,gpu-naive,e2e,1,32,0.168853,0.155733,2.21553,10
-layernorm,d1024,ms,gpu-naive,e2e,1,128,0.38340799999999997,0.36188,0.45799,10
-layernorm,d1024,ms,gpu-naive,e2e,1,512,1.1943350000000001,1.16712,2.60436,10
-layernorm,d1024,ms,gpu-naive,e2e,1,2048,4.76229,3.9334,5.64678,10
-layernorm,d1024,ms,gpu-naive,kernel,1,1,0.023232,0.018432,0.095136,10
-layernorm,d1024,ms,gpu-naive,kernel,1,8,0.021904,0.018336,0.032768,10
-layernorm,d1024,ms,gpu-naive,kernel,1,32,0.024704,0.02432,2.04285,10
-layernorm,d1024,ms,gpu-naive,kernel,1,128,0.021263999999999998,0.019264,0.023328,10
-layernorm,d1024,ms,gpu-naive,kernel,1,512,0.045728000000000005,0.043392,0.048256,10
-layernorm,d1024,ms,gpu-naive,kernel,1,2048,0.18024,0.179168,0.18096,10
-layernorm,d1024,ms,gpu-opt,e2e,1,1,0.086938,0.068302,0.098322,10
-layernorm,d1024,ms,gpu-opt,e2e,1,8,0.1097215,0.099187,0.164325,10
-layernorm,d1024,ms,gpu-opt,e2e,1,32,0.16898649999999998,0.158861,0.489671,10
-layernorm,d1024,ms,gpu-opt,e2e,1,128,0.4295815,0.386885,0.470057,10
-layernorm,d1024,ms,gpu-opt,e2e,1,512,1.21544,1.12035,3.0792,10
-layernorm,d1024,ms,gpu-opt,e2e,1,2048,4.867315,3.97093,5.96395,10
-layernorm,d1024,ms,gpu-opt,kernel,1,1,0.024656,0.022272,0.032736,10
-layernorm,d1024,ms,gpu-opt,kernel,1,8,0.031744,0.02912,0.03888,10
-layernorm,d1024,ms,gpu-opt,kernel,1,32,0.03208,0.030688,0.0328,10
-layernorm,d1024,ms,gpu-opt,kernel,1,128,0.026656,0.024576,0.040448,10
-layernorm,d1024,ms,gpu-opt,kernel,1,512,0.032544000000000003,0.03072,0.05184,10
-layernorm,d1024,ms,gpu-opt,kernel,1,2048,0.094192,0.092576,1.57411,10
+layernorm,d1024,ms,gpu-naive,e2e,1,1,0.081294,0.058018,0.17302,10
+layernorm,d1024,ms,gpu-naive,e2e,1,8,0.09231400000000001,0.086109,0.119179,10
+layernorm,d1024,ms,gpu-naive,e2e,1,32,0.1462855,0.136839,0.213251,10
+layernorm,d1024,ms,gpu-naive,e2e,1,128,0.37107650000000003,0.352132,0.415123,10
+layernorm,d1024,ms,gpu-naive,e2e,1,512,1.1304400000000001,1.09367,1.90641,10
+layernorm,d1024,ms,gpu-naive,e2e,1,2048,3.988945,3.73144,4.54401,10
+layernorm,d1024,ms,gpu-naive,kernel,1,1,0.021456,0.016064,0.026208,10
+layernorm,d1024,ms,gpu-naive,kernel,1,8,0.02104,0.017024,0.038592,10
+layernorm,d1024,ms,gpu-naive,kernel,1,32,0.021936,0.01904,0.024608,10
+layernorm,d1024,ms,gpu-naive,kernel,1,128,0.018608,0.016384,0.022528,10
+layernorm,d1024,ms,gpu-naive,kernel,1,512,0.030432,0.02976,0.032032,10
+layernorm,d1024,ms,gpu-naive,kernel,1,2048,0.09140799999999999,0.090112,0.104896,10
+layernorm,d1024,ms,gpu-opt,e2e,1,1,0.0782005,0.07555,0.111751,10
+layernorm,d1024,ms,gpu-opt,e2e,1,8,0.10173,0.093349,0.107705,10
+layernorm,d1024,ms,gpu-opt,e2e,1,32,0.1553675,0.149849,0.17869,10
+layernorm,d1024,ms,gpu-opt,e2e,1,128,0.390331,0.343675,1.21591,10
+layernorm,d1024,ms,gpu-opt,e2e,1,512,1.1370900000000002,1.09569,1.94859,10
+layernorm,d1024,ms,gpu-opt,e2e,1,2048,4.10846,3.83272,4.92694,10
+layernorm,d1024,ms,gpu-opt,kernel,1,1,0.025472,0.024576,0.029312,10
+layernorm,d1024,ms,gpu-opt,kernel,1,8,0.031056,0.026496,0.032768,10
+layernorm,d1024,ms,gpu-opt,kernel,1,32,0.030688,0.029024,0.034016,10
+layernorm,d1024,ms,gpu-opt,kernel,1,128,0.022592,0.021184,0.025792,10
+layernorm,d1024,ms,gpu-opt,kernel,1,512,0.02296,0.02096,0.026464,10
+layernorm,d1024,ms,gpu-opt,kernel,1,2048,0.080176,0.078528,0.101504,10
 linear,fc1 1024x4096,ms,cpu-mt,total,2,1,3.73731,2.96859,4.74202,10
 linear,fc1 1024x4096,ms,cpu-mt,total,2,8,13.29,12.3611,13.5103,10
 linear,fc1 1024x4096,ms,cpu-mt,total,2,32,51.2255,49.7389,64.6406,10
 linear,fc1 1024x4096,ms,cpu-mt,total,2,128,210.1665,198.174,225.995,10
 linear,fc1 1024x4096,ms,cpu-mt,total,2,512,940.8375000000001,800.699,1208.8,10
 linear,fc1 1024x4096,ms,cpu-mt,total,2,2048,3473.895,3398.49,4526.51,10
+linear,fc1 1024x4096,ms,cpu-mt,total,4,128,229.935,220.293,243.915,5
+linear,fc1 1024x4096,ms,cpu-mt,total,4,512,910.251,908.719,958.799,5
 linear,fc1 1024x4096,ms,cpu-seq,total,1,1,6.0593900000000005,5.78434,8.70212,10
 linear,fc1 1024x4096,ms,cpu-seq,total,1,8,14.017800000000001,12.9485,15.9493,10
 linear,fc1 1024x4096,ms,cpu-seq,total,1,32,53.47435,51.6848,57.1386,10
 linear,fc1 1024x4096,ms,cpu-seq,total,1,128,244.4455,210.153,312.784,10
 linear,fc1 1024x4096,ms,cpu-seq,total,1,512,868.4110000000001,849.325,1213.74,10
 linear,fc1 1024x4096,ms,cpu-seq,total,1,2048,4101.895,3794.87,4730.84,10
-linear,fc1 1024x4096,ms,gpu-naive,e2e,1,1,4.541525,4.23351,4.8883,10
-linear,fc1 1024x4096,ms,gpu-naive,e2e,1,8,7.223285,6.9613,7.6069,10
-linear,fc1 1024x4096,ms,gpu-naive,e2e,1,32,16.245600000000003,15.7955,16.3391,10
-linear,fc1 1024x4096,ms,gpu-naive,e2e,1,128,33.61775,22.4322,35.9961,10
-linear,fc1 1024x4096,ms,gpu-naive,e2e,1,512,86.8977,83.7608,88.7574,10
-linear,fc1 1024x4096,ms,gpu-naive,e2e,1,2048,349.0685,335.402,349.687,10
-linear,fc1 1024x4096,ms,gpu-naive,kernel,1,1,0.522688,0.516448,0.528416,10
-linear,fc1 1024x4096,ms,gpu-naive,kernel,1,8,3.2875699999999997,3.28573,3.29114,10
-linear,fc1 1024x4096,ms,gpu-naive,kernel,1,32,12.0773,12.0716,12.0856,10
-linear,fc1 1024x4096,ms,gpu-naive,kernel,1,128,28.76935,17.7592,29.4462,10
-linear,fc1 1024x4096,ms,gpu-naive,kernel,1,512,80.19055,77.0806,81.2648,10
-linear,fc1 1024x4096,ms,gpu-naive,kernel,1,2048,333.762,321.127,334.897,10
-linear,fc1 1024x4096,ms,gpu-opt,e2e,1,1,4.0423,3.61813,4.23192,10
-linear,fc1 1024x4096,ms,gpu-opt,e2e,1,8,4.6111249999999995,4.17124,6.38986,10
-linear,fc1 1024x4096,ms,gpu-opt,e2e,1,32,4.71673,4.38576,4.8051,10
-linear,fc1 1024x4096,ms,gpu-opt,e2e,1,128,5.15491,4.70893,5.73607,10
-linear,fc1 1024x4096,ms,gpu-opt,e2e,1,512,8.104935,7.69738,10.0609,10
-linear,fc1 1024x4096,ms,gpu-opt,e2e,1,2048,20.347099999999998,19.3936,21.31,10
-linear,fc1 1024x4096,ms,gpu-opt,kernel,1,1,0.085616,0.083424,0.095104,10
-linear,fc1 1024x4096,ms,gpu-opt,kernel,1,8,0.628592,0.620704,0.636928,10
-linear,fc1 1024x4096,ms,gpu-opt,kernel,1,32,0.45318400000000003,0.446464,0.49088,10
-linear,fc1 1024x4096,ms,gpu-opt,kernel,1,128,0.470688,0.46768,0.476064,10
-linear,fc1 1024x4096,ms,gpu-opt,kernel,1,512,1.4996,1.48496,1.55443,10
-linear,fc1 1024x4096,ms,gpu-opt,kernel,1,2048,5.8604,5.82566,6.06352,10
+linear,fc1 1024x4096,ms,gpu-naive,e2e,1,1,4.26628,4.03036,4.55831,10
+linear,fc1 1024x4096,ms,gpu-naive,e2e,1,8,7.087,6.8601,7.57418,10
+linear,fc1 1024x4096,ms,gpu-naive,e2e,1,32,13.8235,13.4002,14.655,10
+linear,fc1 1024x4096,ms,gpu-naive,e2e,1,128,23.148,22.9327,23.6778,10
+linear,fc1 1024x4096,ms,gpu-naive,e2e,1,512,86.76490000000001,85.4262,88.5507,10
+linear,fc1 1024x4096,ms,gpu-naive,e2e,1,2048,339.3445,337.683,342.396,10
+linear,fc1 1024x4096,ms,gpu-naive,kernel,1,1,0.51936,0.516128,0.524288,10
+linear,fc1 1024x4096,ms,gpu-naive,kernel,1,8,3.2896650000000003,3.2873,3.36422,10
+linear,fc1 1024x4096,ms,gpu-naive,kernel,1,32,9.433634999999999,9.42362,9.62778,10
+linear,fc1 1024x4096,ms,gpu-naive,kernel,1,128,18.45445,18.3194,18.625,10
+linear,fc1 1024x4096,ms,gpu-naive,kernel,1,512,79.82405,78.3073,81.0251,10
+linear,fc1 1024x4096,ms,gpu-naive,kernel,1,2048,325.103,324.405,327.158,10
+linear,fc1 1024x4096,ms,gpu-opt,e2e,1,1,3.8221600000000002,3.60168,3.94351,10
+linear,fc1 1024x4096,ms,gpu-opt,e2e,1,8,4.47431,4.18468,5.13121,10
+linear,fc1 1024x4096,ms,gpu-opt,e2e,1,32,4.44648,4.21762,4.53065,10
+linear,fc1 1024x4096,ms,gpu-opt,e2e,1,128,5.04141,4.87455,5.20902,10
+linear,fc1 1024x4096,ms,gpu-opt,e2e,1,512,8.325154999999999,7.70869,9.24158,10
+linear,fc1 1024x4096,ms,gpu-opt,e2e,1,2048,19.7836,19.0282,21.7895,10
+linear,fc1 1024x4096,ms,gpu-opt,kernel,1,1,0.08411199999999999,0.083136,0.092192,10
+linear,fc1 1024x4096,ms,gpu-opt,kernel,1,8,0.628896,0.620544,0.643008,10
+linear,fc1 1024x4096,ms,gpu-opt,kernel,1,32,0.45184,0.445792,0.514016,10
+linear,fc1 1024x4096,ms,gpu-opt,kernel,1,128,0.478848,0.472608,0.48704,10
+linear,fc1 1024x4096,ms,gpu-opt,kernel,1,512,1.50184,1.48685,1.56717,10
+linear,fc1 1024x4096,ms,gpu-opt,kernel,1,2048,5.83168,5.77946,5.99094,10
 linear,fc2 4096x1024,ms,cpu-mt,total,2,1,3.262175,2.88173,4.43079,10
 linear,fc2 4096x1024,ms,cpu-mt,total,2,8,19.9206,17.8763,22.2133,10
 linear,fc2 4096x1024,ms,cpu-mt,total,2,32,51.563900000000004,49.9498,62.5822,10
 linear,fc2 4096x1024,ms,cpu-mt,total,2,128,203.6235,198.31,276.061,10
 linear,fc2 4096x1024,ms,cpu-mt,total,2,512,990.2915,839.134,1224.34,10
 linear,fc2 4096x1024,ms,cpu-mt,total,2,2048,3700.975,3433.79,4534.58,10
+linear,fc2 4096x1024,ms,cpu-mt,total,4,128,216.735,214.828,233.003,5
+linear,fc2 4096x1024,ms,cpu-mt,total,4,512,1250.41,1113.93,1311.88,5
 linear,fc2 4096x1024,ms,cpu-seq,total,1,1,5.89174,5.6387,6.4136,10
 linear,fc2 4096x1024,ms,cpu-seq,total,1,8,13.9078,13.1939,14.9626,10
 linear,fc2 4096x1024,ms,cpu-seq,total,1,32,54.72775,52.7983,61.5128,10
 linear,fc2 4096x1024,ms,cpu-seq,total,1,128,219.61950000000002,216.314,244.076,10
 linear,fc2 4096x1024,ms,cpu-seq,total,1,512,950.372,878.832,1227.43,10
 linear,fc2 4096x1024,ms,cpu-seq,total,1,2048,4178.945,4004.18,4910.07,10
-linear,fc2 4096x1024,ms,gpu-naive,e2e,1,1,5.9081399999999995,5.69589,6.82869,10
-linear,fc2 4096x1024,ms,gpu-naive,e2e,1,8,8.258424999999999,7.19802,9.43408,10
-linear,fc2 4096x1024,ms,gpu-naive,e2e,1,32,14.604099999999999,12.6464,15.0085,10
-linear,fc2 4096x1024,ms,gpu-naive,e2e,1,128,25.4723,23.8724,49.6994,10
-linear,fc2 4096x1024,ms,gpu-naive,e2e,1,512,77.20415,76.9191,80.0461,10
-linear,fc2 4096x1024,ms,gpu-naive,e2e,1,2048,310.176,308.026,316.538,10
-linear,fc2 4096x1024,ms,gpu-naive,kernel,1,1,2.016255,1.99027,2.02838,10
-linear,fc2 4096x1024,ms,gpu-naive,kernel,1,8,3.72808,3.72403,3.73597,10
-linear,fc2 4096x1024,ms,gpu-naive,kernel,1,32,10.4195,8.95709,10.4446,10
-linear,fc2 4096x1024,ms,gpu-naive,kernel,1,128,20.2851,17.8319,44.9813,10
-linear,fc2 4096x1024,ms,gpu-naive,kernel,1,512,70.4188,70.4103,73.5948,10
-linear,fc2 4096x1024,ms,gpu-naive,kernel,1,2048,295.1825,292.455,302.43,10
-linear,fc2 4096x1024,ms,gpu-opt,e2e,1,1,3.97729,3.61699,5.82013,10
-linear,fc2 4096x1024,ms,gpu-opt,e2e,1,8,5.65452,5.09735,6.48301,10
-linear,fc2 4096x1024,ms,gpu-opt,e2e,1,32,4.95167,4.82052,5.67836,10
-linear,fc2 4096x1024,ms,gpu-opt,e2e,1,128,5.783250000000001,5.07249,6.60858,10
-linear,fc2 4096x1024,ms,gpu-opt,e2e,1,512,8.26318,8.06782,8.82924,10
-linear,fc2 4096x1024,ms,gpu-opt,e2e,1,2048,19.34255,18.9132,19.7246,10
-linear,fc2 4096x1024,ms,gpu-opt,kernel,1,1,0.101312,0.097824,0.103264,10
-linear,fc2 4096x1024,ms,gpu-opt,kernel,1,8,1.281725,1.27933,1.28483,10
-linear,fc2 4096x1024,ms,gpu-opt,kernel,1,32,0.80336,0.800416,1.0497,10
-linear,fc2 4096x1024,ms,gpu-opt,kernel,1,128,0.5489120000000001,0.546816,0.550432,10
-linear,fc2 4096x1024,ms,gpu-opt,kernel,1,512,1.8157450000000002,1.80886,1.82589,10
-linear,fc2 4096x1024,ms,gpu-opt,kernel,1,2048,5.8372,5.76602,5.87411,10
+linear,fc2 4096x1024,ms,gpu-naive,e2e,1,1,5.768745,5.56202,6.71293,10
+linear,fc2 4096x1024,ms,gpu-naive,e2e,1,8,7.43267,7.27499,7.60928,10
+linear,fc2 4096x1024,ms,gpu-naive,e2e,1,32,12.8932,12.1525,13.0037,10
+linear,fc2 4096x1024,ms,gpu-naive,e2e,1,128,22.27585,22.1798,23.3673,10
+linear,fc2 4096x1024,ms,gpu-naive,e2e,1,512,77.61725,77.0026,79.9202,10
+linear,fc2 4096x1024,ms,gpu-naive,e2e,1,2048,309.42049999999995,305.85,312.21,10
+linear,fc2 4096x1024,ms,gpu-naive,kernel,1,1,2.00946,1.9744,2.02141,10
+linear,fc2 4096x1024,ms,gpu-naive,kernel,1,8,3.72691,3.72122,3.72787,10
+linear,fc2 4096x1024,ms,gpu-naive,kernel,1,32,8.96331,8.28499,8.96826,10
+linear,fc2 4096x1024,ms,gpu-naive,kernel,1,128,17.6944,17.6819,17.7133,10
+linear,fc2 4096x1024,ms,gpu-naive,kernel,1,512,71.07509999999999,70.3736,71.8517,10
+linear,fc2 4096x1024,ms,gpu-naive,kernel,1,2048,295.451,291.433,296.227,10
+linear,fc2 4096x1024,ms,gpu-opt,e2e,1,1,3.831345,3.65532,4.30335,10
+linear,fc2 4096x1024,ms,gpu-opt,e2e,1,8,5.016075000000001,4.77673,7.10364,10
+linear,fc2 4096x1024,ms,gpu-opt,e2e,1,32,4.54898,4.45816,5.12571,10
+linear,fc2 4096x1024,ms,gpu-opt,e2e,1,128,6.08392,5.32883,9.61663,10
+linear,fc2 4096x1024,ms,gpu-opt,e2e,1,512,8.175175,7.89782,8.47441,10
+linear,fc2 4096x1024,ms,gpu-opt,e2e,1,2048,19.1145,18.9037,19.9317,10
+linear,fc2 4096x1024,ms,gpu-opt,kernel,1,1,0.09776,0.096288,0.1024,10
+linear,fc2 4096x1024,ms,gpu-opt,kernel,1,8,1.279105,1.27795,1.30483,10
+linear,fc2 4096x1024,ms,gpu-opt,kernel,1,32,0.686704,0.661504,0.691072,10
+linear,fc2 4096x1024,ms,gpu-opt,kernel,1,128,0.548272,0.546048,0.550656,10
+linear,fc2 4096x1024,ms,gpu-opt,kernel,1,512,1.80437,1.7961,1.81453,10
+linear,fc2 4096x1024,ms,gpu-opt,kernel,1,2048,5.793089999999999,5.71802,5.84355,10
 linear,proj 1024x1024,ms,cpu-mt,total,2,1,0.8655735,0.829456,1.17243,10
 linear,proj 1024x1024,ms,cpu-mt,total,2,8,4.767215,3.21718,6.53071,10
 linear,proj 1024x1024,ms,cpu-mt,total,2,32,17.4296,16.5657,19.6437,10
 linear,proj 1024x1024,ms,cpu-mt,total,2,128,70.78205,64.0475,85.6968,10
 linear,proj 1024x1024,ms,cpu-mt,total,2,512,211.1835,202.546,224.805,10
 linear,proj 1024x1024,ms,cpu-mt,total,2,2048,885.514,853.39,960.455,10
+linear,proj 1024x1024,ms,cpu-mt,total,4,128,55.078,52.9711,61.2945,5
+linear,proj 1024x1024,ms,cpu-mt,total,4,512,305.522,302.215,316.189,5
 linear,proj 1024x1024,ms,cpu-seq,total,1,1,1.47386,1.40466,1.64154,10
 linear,proj 1024x1024,ms,cpu-seq,total,1,8,4.538245,3.18487,7.65809,10
 linear,proj 1024x1024,ms,cpu-seq,total,1,32,20.758850000000002,19.5054,23.8295,10
 linear,proj 1024x1024,ms,cpu-seq,total,1,128,73.3064,65.5951,95.8202,10
 linear,proj 1024x1024,ms,cpu-seq,total,1,512,226.50799999999998,210.623,238.371,10
 linear,proj 1024x1024,ms,cpu-seq,total,1,2048,973.0989999999999,951.918,1282.38,10
-linear,proj 1024x1024,ms,gpu-naive,e2e,1,1,1.5374349999999999,1.48848,1.66295,10
-linear,proj 1024x1024,ms,gpu-naive,e2e,1,8,2.03511,1.96239,2.23828,10
-linear,proj 1024x1024,ms,gpu-naive,e2e,1,32,4.19794,4.02609,5.83063,10
-linear,proj 1024x1024,ms,gpu-naive,e2e,1,128,12.888449999999999,10.2213,13.4698,10
-linear,proj 1024x1024,ms,gpu-naive,e2e,1,512,24.276850000000003,19.8715,34.3164,10
-linear,proj 1024x1024,ms,gpu-naive,e2e,1,2048,76.3295,75.7427,79.0268,10
-linear,proj 1024x1024,ms,gpu-naive,kernel,1,1,0.49963199999999997,0.452832,0.5048,10
-linear,proj 1024x1024,ms,gpu-naive,kernel,1,8,0.943936,0.940608,0.950816,10
-linear,proj 1024x1024,ms,gpu-naive,kernel,1,32,2.916625,2.91078,2.9209,10
-linear,proj 1024x1024,ms,gpu-naive,kernel,1,128,11.55585,8.89242,12.0788,10
-linear,proj 1024x1024,ms,gpu-naive,kernel,1,512,22.108150000000002,17.7183,30.8692,10
-linear,proj 1024x1024,ms,gpu-naive,kernel,1,2048,70.04715,70.0381,73.4126,10
-linear,proj 1024x1024,ms,gpu-opt,e2e,1,1,1.063175,1.03531,1.39813,10
-linear,proj 1024x1024,ms,gpu-opt,e2e,1,8,1.404915,1.36562,1.5504,10
-linear,proj 1024x1024,ms,gpu-opt,e2e,1,32,2.15319,1.43586,4.10127,10
-linear,proj 1024x1024,ms,gpu-opt,e2e,1,128,2.08785,1.54783,4.36279,10
-linear,proj 1024x1024,ms,gpu-opt,e2e,1,512,2.71795,2.48881,3.74729,10
-linear,proj 1024x1024,ms,gpu-opt,e2e,1,2048,7.784715,6.17784,9.2192,10
-linear,proj 1024x1024,ms,gpu-opt,kernel,1,1,0.036368,0.035456,0.037152,10
-linear,proj 1024x1024,ms,gpu-opt,kernel,1,8,0.32832,0.325632,0.333568,10
-linear,proj 1024x1024,ms,gpu-opt,kernel,1,32,0.30091199999999996,0.29952,0.503872,10
-linear,proj 1024x1024,ms,gpu-opt,kernel,1,128,0.264192,0.261792,0.280896,10
-linear,proj 1024x1024,ms,gpu-opt,kernel,1,512,0.46144,0.459232,0.509632,10
-linear,proj 1024x1024,ms,gpu-opt,kernel,1,2048,1.457325,1.45408,1.4848,10
+linear,proj 1024x1024,ms,gpu-naive,e2e,1,1,1.526365,1.42084,1.81471,10
+linear,proj 1024x1024,ms,gpu-naive,e2e,1,8,2.028245,1.87182,2.11331,10
+linear,proj 1024x1024,ms,gpu-naive,e2e,1,32,3.75176,3.69963,3.82618,10
+linear,proj 1024x1024,ms,gpu-naive,e2e,1,128,5.76737,5.66183,5.8584,10
+linear,proj 1024x1024,ms,gpu-naive,e2e,1,512,20.35895,19.6989,20.6125,10
+linear,proj 1024x1024,ms,gpu-naive,e2e,1,2048,74.57310000000001,74.3833,77.1654,10
+linear,proj 1024x1024,ms,gpu-naive,kernel,1,1,0.48875199999999996,0.485376,0.5304,10
+linear,proj 1024x1024,ms,gpu-naive,kernel,1,8,0.94336,0.940544,0.945664,10
+linear,proj 1024x1024,ms,gpu-naive,kernel,1,32,2.619375,2.61674,2.63779,10
+linear,proj 1024x1024,ms,gpu-naive,kernel,1,128,4.436814999999999,4.43206,4.50326,10
+linear,proj 1024x1024,ms,gpu-naive,kernel,1,512,17.61505,17.6125,17.621,10
+linear,proj 1024x1024,ms,gpu-naive,kernel,1,2048,69.40455,69.3985,69.4131,10
+linear,proj 1024x1024,ms,gpu-opt,e2e,1,1,1.0864699999999998,0.971516,1.10784,10
+linear,proj 1024x1024,ms,gpu-opt,e2e,1,8,1.396735,1.31874,1.44231,10
+linear,proj 1024x1024,ms,gpu-opt,e2e,1,32,1.38849,1.31577,1.46909,10
+linear,proj 1024x1024,ms,gpu-opt,e2e,1,128,1.444445,1.4163,1.60487,10
+linear,proj 1024x1024,ms,gpu-opt,e2e,1,512,3.027485,2.4741,3.55417,10
+linear,proj 1024x1024,ms,gpu-opt,e2e,1,2048,6.410895,6.29863,7.85886,10
+linear,proj 1024x1024,ms,gpu-opt,kernel,1,1,0.037888,0.035008,0.041024,10
+linear,proj 1024x1024,ms,gpu-opt,kernel,1,8,0.329696,0.32768,0.334016,10
+linear,proj 1024x1024,ms,gpu-opt,kernel,1,32,0.273536,0.269984,0.280928,10
+linear,proj 1024x1024,ms,gpu-opt,kernel,1,128,0.143504,0.141952,0.15808,10
+linear,proj 1024x1024,ms,gpu-opt,kernel,1,512,0.459424,0.45776,0.462848,10
+linear,proj 1024x1024,ms,gpu-opt,kernel,1,2048,1.444865,1.44019,1.45379,10
 linear,qkv 1024x3072,ms,cpu-mt,total,2,1,2.721265,2.21459,3.76029,10
 linear,qkv 1024x3072,ms,cpu-mt,total,2,8,10.5095,9.55309,11.0046,10
 linear,qkv 1024x3072,ms,cpu-mt,total,2,32,49.469449999999995,48.6443,52.1426,10
 linear,qkv 1024x3072,ms,cpu-mt,total,2,128,150.6775,147.255,168.732,10
 linear,qkv 1024x3072,ms,cpu-mt,total,2,512,840.0525,609.349,878.72,10
 linear,qkv 1024x3072,ms,cpu-mt,total,2,2048,2618.06,2554.25,3547.59,10
+linear,qkv 1024x3072,ms,cpu-mt,total,4,128,166.433,164.689,179.574,5
+linear,qkv 1024x3072,ms,cpu-mt,total,4,512,907.411,690.171,960.721,5
 linear,qkv 1024x3072,ms,cpu-seq,total,1,1,4.533055,4.33471,4.91916,10
 linear,qkv 1024x3072,ms,cpu-seq,total,1,8,10.818999999999999,9.63079,12.2509,10
 linear,qkv 1024x3072,ms,cpu-seq,total,1,32,56.68195,51.8831,67.4456,10
 linear,qkv 1024x3072,ms,cpu-seq,total,1,128,153.8095,151.549,170.26,10
 linear,qkv 1024x3072,ms,cpu-seq,total,1,512,648.123,638.185,687.907,10
 linear,qkv 1024x3072,ms,cpu-seq,total,1,2048,2900.05,2844.95,3611.44,10
-linear,qkv 1024x3072,ms,gpu-naive,e2e,1,1,3.40762,3.07985,3.80797,10
-linear,qkv 1024x3072,ms,gpu-naive,e2e,1,8,5.37839,4.95858,5.62441,10
-linear,qkv 1024x3072,ms,gpu-naive,e2e,1,32,12.5302,11.8737,13.3958,10
-linear,qkv 1024x3072,ms,gpu-naive,e2e,1,128,20.1477,18.6233,39.4809,10
-linear,qkv 1024x3072,ms,gpu-naive,e2e,1,512,60.88875,58.8822,61.8696,10
-linear,qkv 1024x3072,ms,gpu-naive,e2e,1,2048,248.07850000000002,243.069,254.302,10
-linear,qkv 1024x3072,ms,gpu-naive,kernel,1,1,0.426896,0.392576,0.42992,10
-linear,qkv 1024x3072,ms,gpu-naive,kernel,1,8,2.363375,2.3593,2.41347,10
-linear,qkv 1024x3072,ms,gpu-naive,kernel,1,32,8.767759999999999,8.24067,9.29446,10
-linear,qkv 1024x3072,ms,gpu-naive,kernel,1,128,16.564,13.3591,36.1943,10
-linear,qkv 1024x3072,ms,gpu-naive,kernel,1,512,55.7455,53.995,56.6145,10
-linear,qkv 1024x3072,ms,gpu-naive,kernel,1,2048,235.269,230.91,238.62,10
-linear,qkv 1024x3072,ms,gpu-opt,e2e,1,1,3.0743400000000003,2.76072,3.37271,10
-linear,qkv 1024x3072,ms,gpu-opt,e2e,1,8,3.565745,3.36002,4.11067,10
-linear,qkv 1024x3072,ms,gpu-opt,e2e,1,32,4.25673,3.29688,4.86987,10
-linear,qkv 1024x3072,ms,gpu-opt,e2e,1,128,4.856865,4.03853,5.96479,10
-linear,qkv 1024x3072,ms,gpu-opt,e2e,1,512,6.123535,5.87271,6.22689,10
-linear,qkv 1024x3072,ms,gpu-opt,e2e,1,2048,15.737100000000002,14.9802,16.7252,10
-linear,qkv 1024x3072,ms,gpu-opt,kernel,1,1,0.06648,0.064096,0.071232,10
-linear,qkv 1024x3072,ms,gpu-opt,kernel,1,8,0.612128,0.6096,0.621088,10
-linear,qkv 1024x3072,ms,gpu-opt,kernel,1,32,0.554144,0.551904,0.569248,10
-linear,qkv 1024x3072,ms,gpu-opt,kernel,1,128,0.36888,0.364544,0.370688,10
-linear,qkv 1024x3072,ms,gpu-opt,kernel,1,512,1.15718,1.14522,1.16941,10
-linear,qkv 1024x3072,ms,gpu-opt,kernel,1,2048,4.35458,4.34995,4.39613,10
+linear,qkv 1024x3072,ms,gpu-naive,e2e,1,1,3.3533799999999996,3.03548,5.96297,10
+linear,qkv 1024x3072,ms,gpu-naive,e2e,1,8,5.29777,5.18362,5.69839,10
+linear,qkv 1024x3072,ms,gpu-naive,e2e,1,32,12.4845,12.1294,14.8544,10
+linear,qkv 1024x3072,ms,gpu-naive,e2e,1,128,20.9093,17.0276,21.368,10
+linear,qkv 1024x3072,ms,gpu-naive,e2e,1,512,61.9679,60.9689,64.0987,10
+linear,qkv 1024x3072,ms,gpu-naive,e2e,1,2048,248.3365,246.491,249.752,10
+linear,qkv 1024x3072,ms,gpu-naive,kernel,1,1,0.452432,0.420192,0.457184,10
+linear,qkv 1024x3072,ms,gpu-naive,kernel,1,8,2.3617100000000004,2.35926,2.36749,10
+linear,qkv 1024x3072,ms,gpu-naive,kernel,1,32,9.2909,9.28746,9.31555,10
+linear,qkv 1024x3072,ms,gpu-naive,kernel,1,128,17.45095,13.398,17.4583,10
+linear,qkv 1024x3072,ms,gpu-naive,kernel,1,512,56.41245,55.6718,58.3875,10
+linear,qkv 1024x3072,ms,gpu-naive,kernel,1,2048,237.415,236.161,238.666,10
+linear,qkv 1024x3072,ms,gpu-opt,e2e,1,1,2.930265,2.73765,3.36457,10
+linear,qkv 1024x3072,ms,gpu-opt,e2e,1,8,3.472865,3.3941,4.53209,10
+linear,qkv 1024x3072,ms,gpu-opt,e2e,1,32,3.681555,3.4482,4.08443,10
+linear,qkv 1024x3072,ms,gpu-opt,e2e,1,128,3.77183,3.6308,4.00694,10
+linear,qkv 1024x3072,ms,gpu-opt,e2e,1,512,6.48227,5.87064,7.65603,10
+linear,qkv 1024x3072,ms,gpu-opt,e2e,1,2048,14.91855,14.6781,18.4609,10
+linear,qkv 1024x3072,ms,gpu-opt,kernel,1,1,0.06748799999999999,0.063488,0.069632,10
+linear,qkv 1024x3072,ms,gpu-opt,kernel,1,8,0.610896,0.608288,0.616,10
+linear,qkv 1024x3072,ms,gpu-opt,kernel,1,32,0.499712,0.497664,0.515584,10
+linear,qkv 1024x3072,ms,gpu-opt,kernel,1,128,0.362496,0.358944,0.372384,10
+linear,qkv 1024x3072,ms,gpu-opt,kernel,1,512,1.16326,1.15168,1.22493,10
+linear,qkv 1024x3072,ms,gpu-opt,kernel,1,2048,4.368385,4.2889,4.40938,10
 linear,unembed 1024x1024,ms,cpu-mt,total,2,1,0.8516459999999999,0.688099,1.08374,10
 linear,unembed 1024x1024,ms,cpu-mt,total,2,8,5.030625000000001,4.5606,6.18087,10
 linear,unembed 1024x1024,ms,cpu-mt,total,2,32,13.58085,12.3285,19.5836,10
 linear,unembed 1024x1024,ms,cpu-mt,total,2,128,78.55835,71.4219,90.717,10
 linear,unembed 1024x1024,ms,cpu-mt,total,2,512,209.7985,203.704,218.562,10
 linear,unembed 1024x1024,ms,cpu-mt,total,2,2048,864.933,844.807,1132.51,10
+linear,unembed 1024x1024,ms,cpu-mt,total,4,128,54.9647,54.5493,55.2144,5
+linear,unembed 1024x1024,ms,cpu-mt,total,4,512,227.241,222.724,241.549,5
 linear,unembed 1024x1024,ms,cpu-seq,total,1,1,1.502,1.40195,1.62987,10
 linear,unembed 1024x1024,ms,cpu-seq,total,1,8,6.468395,4.60532,9.35464,10
 linear,unembed 1024x1024,ms,cpu-seq,total,1,32,13.68165,12.6131,15.5522,10
 linear,unembed 1024x1024,ms,cpu-seq,total,1,128,76.60775,68.0277,82.1536,10
 linear,unembed 1024x1024,ms,cpu-seq,total,1,512,220.665,208.572,236.237,10
 linear,unembed 1024x1024,ms,cpu-seq,total,1,2048,976.876,957.694,1228.18,10
-linear,unembed 1024x1024,ms,gpu-naive,e2e,1,1,1.5543900000000002,1.4977,1.73902,10
-linear,unembed 1024x1024,ms,gpu-naive,e2e,1,8,2.25265,1.90589,3.20184,10
-linear,unembed 1024x1024,ms,gpu-naive,e2e,1,32,3.0971599999999997,3.00143,3.17032,10
-linear,unembed 1024x1024,ms,gpu-naive,e2e,1,128,13.4553,12.057,14.2598,10
-linear,unembed 1024x1024,ms,gpu-naive,e2e,1,512,23.01695,19.838,50.3533,10
-linear,unembed 1024x1024,ms,gpu-naive,e2e,1,2048,75.7654,75.4012,77.6486,10
-linear,unembed 1024x1024,ms,gpu-naive,kernel,1,1,0.514048,0.512,0.516,10
-linear,unembed 1024x1024,ms,gpu-naive,kernel,1,8,0.94424,0.944096,0.946368,10
-linear,unembed 1024x1024,ms,gpu-naive,kernel,1,32,1.9493,1.94557,1.96224,10
-linear,unembed 1024x1024,ms,gpu-naive,kernel,1,128,12.075399999999998,10.6476,12.0817,10
-linear,unembed 1024x1024,ms,gpu-naive,kernel,1,512,20.83015,17.7783,48.2406,10
-linear,unembed 1024x1024,ms,gpu-naive,kernel,1,2048,69.74305,69.7187,72.4192,10
-linear,unembed 1024x1024,ms,gpu-opt,e2e,1,1,1.0602049999999998,1.00581,1.13215,10
-linear,unembed 1024x1024,ms,gpu-opt,e2e,1,8,1.495655,1.28655,2.94007,10
-linear,unembed 1024x1024,ms,gpu-opt,e2e,1,32,1.336425,1.29402,1.36607,10
-linear,unembed 1024x1024,ms,gpu-opt,e2e,1,128,1.8317549999999998,1.51199,3.13896,10
-linear,unembed 1024x1024,ms,gpu-opt,e2e,1,512,2.6072499999999996,2.4253,2.77483,10
-linear,unembed 1024x1024,ms,gpu-opt,e2e,1,2048,7.640015,6.33154,9.89914,10
-linear,unembed 1024x1024,ms,gpu-opt,kernel,1,1,0.037888,0.034848,0.048832,10
-linear,unembed 1024x1024,ms,gpu-opt,kernel,1,8,0.330048,0.327552,0.335552,10
-linear,unembed 1024x1024,ms,gpu-opt,kernel,1,32,0.209344,0.206848,0.213184,10
-linear,unembed 1024x1024,ms,gpu-opt,kernel,1,128,0.249376,0.245824,1.78288,10
-linear,unembed 1024x1024,ms,gpu-opt,kernel,1,512,0.464496,0.46144,0.480672,10
-linear,unembed 1024x1024,ms,gpu-opt,kernel,1,2048,1.4560149999999998,1.4528,1.46902,10
+linear,unembed 1024x1024,ms,gpu-naive,e2e,1,1,1.53018,1.4351,1.9025,10
+linear,unembed 1024x1024,ms,gpu-naive,e2e,1,8,2.009115,1.90264,2.17783,10
+linear,unembed 1024x1024,ms,gpu-naive,e2e,1,32,2.7572650000000003,2.6303,2.81526,10
+linear,unembed 1024x1024,ms,gpu-naive,e2e,1,128,5.74542,5.6945,6.36139,10
+linear,unembed 1024x1024,ms,gpu-naive,e2e,1,512,19.7847,19.5917,20.1755,10
+linear,unembed 1024x1024,ms,gpu-naive,e2e,1,2048,74.87815,74.5627,75.8494,10
+linear,unembed 1024x1024,ms,gpu-naive,kernel,1,1,0.513808,0.509984,0.516448,10
+linear,unembed 1024x1024,ms,gpu-naive,kernel,1,8,0.944016,0.941984,0.948224,10
+linear,unembed 1024x1024,ms,gpu-naive,kernel,1,32,1.591425,1.58925,1.59558,10
+linear,unembed 1024x1024,ms,gpu-naive,kernel,1,128,4.436450000000001,4.43568,4.44099,10
+linear,unembed 1024x1024,ms,gpu-naive,kernel,1,512,17.6094,17.4508,17.6117,10
+linear,unembed 1024x1024,ms,gpu-naive,kernel,1,2048,69.70735,69.6858,69.7242,10
+linear,unembed 1024x1024,ms,gpu-opt,e2e,1,1,1.07064,1.01222,1.13154,10
+linear,unembed 1024x1024,ms,gpu-opt,e2e,1,8,1.33487,1.28294,1.53997,10
+linear,unembed 1024x1024,ms,gpu-opt,e2e,1,32,1.28971,1.19789,1.50031,10
+linear,unembed 1024x1024,ms,gpu-opt,e2e,1,128,1.465855,1.43565,2.15442,10
+linear,unembed 1024x1024,ms,gpu-opt,e2e,1,512,2.62434,2.43456,3.16468,10
+linear,unembed 1024x1024,ms,gpu-opt,e2e,1,2048,6.425750000000001,6.2729,6.94229,10
+linear,unembed 1024x1024,ms,gpu-opt,kernel,1,1,0.037488,0.036384,0.04256,10
+linear,unembed 1024x1024,ms,gpu-opt,kernel,1,8,0.32796800000000004,0.325632,0.331104,10
+linear,unembed 1024x1024,ms,gpu-opt,kernel,1,32,0.17352,0.17296,0.290016,10
+linear,unembed 1024x1024,ms,gpu-opt,kernel,1,128,0.148208,0.14336,0.157568,10
+linear,unembed 1024x1024,ms,gpu-opt,kernel,1,512,0.45822399999999996,0.455008,0.520192,10
+linear,unembed 1024x1024,ms,gpu-opt,kernel,1,2048,1.447565,1.4457,1.45408,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s0-naive,e2e,1,128,22.99845,22.6388,39.2002,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s0-naive,e2e,1,512,87.73435,85.3023,89.2476,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s0-naive,e2e,1,2048,348.198,346.589,354.598,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s0-naive,kernel,1,128,18.3213,18.0222,34.5901,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s0-naive,kernel,1,512,81.51785,78.9235,83.0033,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s0-naive,kernel,1,2048,333.913,332.327,339.676,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s1-tiled16,e2e,1,128,7.190015000000001,7.07539,7.87346,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s1-tiled16,e2e,1,512,17.15345,16.7656,18.6346,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s1-tiled16,e2e,1,2048,57.69155,57.1521,59.0494,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s1-tiled16,kernel,1,128,2.7237799999999996,2.70909,2.74067,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s1-tiled16,kernel,1,512,10.75365,10.6543,11.0264,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s1-tiled16,kernel,1,2048,44.27185,44.0741,44.6464,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s2-corner-turning,e2e,1,128,5.83547,5.48177,7.46929,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s2-corner-turning,e2e,1,512,10.931049999999999,10.6278,11.3887,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s2-corner-turning,e2e,1,2048,33.7072,32.6914,35.8718,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s2-corner-turning,kernel,1,128,1.20422,1.2008,1.23958,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s2-corner-turning,kernel,1,512,4.71032,4.70336,4.72883,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s2-corner-turning,kernel,1,2048,20.37505,19.3008,22.633,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s3-regtile64,e2e,1,128,4.97689,4.70494,5.20579,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s3-regtile64,e2e,1,512,7.59989,7.41557,8.00298,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s3-regtile64,e2e,1,2048,19.3063,18.8657,20.7523,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s3-regtile64,kernel,1,128,0.478992,0.476,0.486016,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s3-regtile64,kernel,1,512,1.53587,1.53402,1.53824,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s3-regtile64,kernel,1,2048,6.09485,6.04378,6.15248,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s4-fused-epilogue,e2e,1,128,4.980865,4.65083,5.98017,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s4-fused-epilogue,e2e,1,512,7.562620000000001,7.34106,8.00377,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s4-fused-epilogue,e2e,1,2048,19.2685,18.8254,19.9964,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s4-fused-epilogue,kernel,1,128,0.470128,0.4672,0.47104,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s4-fused-epilogue,kernel,1,512,1.475535,1.4711,1.51056,10
+linear-steps,fc1+gelu 1024x4096,ms,gpu-s4-fused-epilogue,kernel,1,2048,5.774305,5.72,5.85987,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s0-naive,e2e,1,128,22.5003,22.2352,23.0097,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s0-naive,e2e,1,512,78.44235,77.6138,80.847,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s0-naive,e2e,1,2048,315.698,311.667,320.181,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s0-naive,kernel,1,128,17.7654,17.7564,17.7706,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s0-naive,kernel,1,512,70.7336,70.6975,70.7697,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s0-naive,kernel,1,2048,300.1,295.442,304.977,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s1-tiled16,e2e,1,128,7.3817699999999995,7.17156,7.92955,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s1-tiled16,e2e,1,512,18.365850000000002,17.4695,20.5424,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s1-tiled16,e2e,1,2048,59.478899999999996,59.0664,60.8041,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s1-tiled16,kernel,1,128,2.707215,2.70378,2.71341,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s1-tiled16,kernel,1,512,10.71345,10.7079,10.7223,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s1-tiled16,kernel,1,2048,44.3564,43.9534,44.6231,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s2-corner-turning,e2e,1,128,5.92498,5.71625,7.08586,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s2-corner-turning,e2e,1,512,11.8665,11.3787,13.0085,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s2-corner-turning,e2e,1,2048,36.17045,34.3878,38.4044,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s2-corner-turning,kernel,1,128,1.23472,1.22922,1.23885,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s2-corner-turning,kernel,1,512,4.7466550000000005,4.74304,4.76563,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s2-corner-turning,kernel,1,2048,20.5793,19.3104,23.1789,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s3-regtile64,e2e,1,128,5.14457,4.90407,5.76055,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s3-regtile64,e2e,1,512,9.30803,8.3834,12.2701,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s3-regtile64,e2e,1,2048,23.246650000000002,20.6796,26.4262,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s3-regtile64,kernel,1,128,0.54152,0.536992,0.545984,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s3-regtile64,kernel,1,512,1.8233899999999998,1.81645,1.82483,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s3-regtile64,kernel,1,2048,5.859425,5.80394,5.97418,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s4-fused-epilogue,e2e,1,128,5.090845,4.92711,5.34209,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s4-fused-epilogue,e2e,1,512,8.88212,8.3243,10.0618,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s4-fused-epilogue,e2e,1,2048,21.844549999999998,21.1466,22.8535,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s4-fused-epilogue,kernel,1,128,0.54504,0.541344,0.547552,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s4-fused-epilogue,kernel,1,512,1.821245,1.81565,1.82835,10
+linear-steps,fc2+residual 4096x1024,ms,gpu-s4-fused-epilogue,kernel,1,2048,5.73125,5.72288,5.74358,10
 prefill,d1024 L12 H16 ctx2048 w0,ms,cpu-mt,e2e,2,32,2509.84,2098.05,2997.42,3
 prefill,d1024 L12 H16 ctx2048 w0,ms,cpu-mt,e2e,2,128,9420.43,8492.06,10243.3,3
 prefill,d1024 L12 H16 ctx2048 w0,ms,cpu-mt,e2e,2,512,38508.7,38483.6,40333.5,3
 prefill,d1024 L12 H16 ctx2048 w0,ms,cpu-mt,e2e,2,2048,180161.0,178547.0,182383.0,3
-prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-naive,e2e,1,32,167.486,167.43,167.683,10
-prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-naive,e2e,1,128,653.332,650.708,654.172,10
-prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-naive,e2e,1,512,2798.455,2777.22,2838.75,10
-prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-naive,e2e,1,2048,13754.55,13067.5,14172.6,10
-prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-opt,e2e,1,32,21.160899999999998,16.018,21.8026,10
-prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-opt,e2e,1,128,27.63665,25.9953,30.4318,10
-prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-opt,e2e,1,512,126.6845,123.935,130.979,10
-prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-opt,e2e,1,2048,966.3065,965.259,971.322,10
+prefill,d1024 L12 H16 ctx2048 w0,ms,cpu-seq,e2e,1,32,2332.59,2314.83,2613.92,3
+prefill,d1024 L12 H16 ctx2048 w0,ms,cpu-seq,e2e,1,128,10092.5,9587.71,10284.1,3
+prefill,d1024 L12 H16 ctx2048 w0,ms,cpu-seq,e2e,1,512,41150.5,40974.0,41886.1,3
+prefill,d1024 L12 H16 ctx2048 w0,ms,cpu-seq,e2e,1,2048,192405.0,191134.0,192593.0,3
+prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-naive,e2e,1,32,168.3005,167.662,168.936,10
+prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-naive,e2e,1,128,663.7090000000001,662.466,667.239,10
+prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-naive,e2e,1,512,2893.015,2855.83,2913.32,10
+prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-naive,e2e,1,2048,13933.75,13558.6,14443.0,10
+prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-opt,e2e,1,32,16.3707,16.1377,17.8156,10
+prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-opt,e2e,1,128,27.1158,25.7305,29.6155,10
+prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-opt,e2e,1,512,104.7675,103.508,106.483,10
+prefill,d1024 L12 H16 ctx2048 w0,ms,gpu-opt,e2e,1,2048,480.231,469.697,485.278,10
+prefill,d1024 L6 H16 ctx2048 w0,ms,cpu-mt,e2e,2,32,1020.24,1009.03,1044.68,3
+prefill,d1024 L6 H16 ctx2048 w0,ms,cpu-mt,e2e,2,128,4815.8,4112.41,5083.81,3
+prefill,d1024 L6 H16 ctx2048 w0,ms,cpu-mt,e2e,2,512,19424.3,18739.5,19748.2,3
+prefill,d1024 L6 H16 ctx2048 w0,ms,gpu-naive,e2e,1,32,83.93535,83.9125,84.6193,10
+prefill,d1024 L6 H16 ctx2048 w0,ms,gpu-naive,e2e,1,128,334.8855,332.744,337.247,10
+prefill,d1024 L6 H16 ctx2048 w0,ms,gpu-naive,e2e,1,512,1436.475,1428.17,1446.02,10
+prefill,d1024 L6 H16 ctx2048 w0,ms,gpu-naive,e2e,1,2048,6734.54,6468.63,6837.36,10
+prefill,d1024 L6 H16 ctx2048 w0,ms,gpu-opt,e2e,1,32,7.64936,7.30237,7.7411,10
+prefill,d1024 L6 H16 ctx2048 w0,ms,gpu-opt,e2e,1,128,12.33125,11.7282,13.4441,10
+prefill,d1024 L6 H16 ctx2048 w0,ms,gpu-opt,e2e,1,512,49.822649999999996,47.4565,51.2684,10
+prefill,d1024 L6 H16 ctx2048 w0,ms,gpu-opt,e2e,1,2048,220.1535,218.025,225.454,10
 prefill,d256 L6 H4 ctx256 w0,ms,cpu-mt,e2e,2,32,65.358,63.2452,67.0879,10
 prefill,d256 L6 H4 ctx256 w0,ms,cpu-mt,e2e,2,128,273.133,264.742,291.3,10
 prefill,d256 L6 H4 ctx256 w0,ms,cpu-mt,e2e,2,256,654.1635,549.529,818.835,10
-prefill,d256 L6 H4 ctx256 w0,ms,gpu-naive,e2e,1,32,12.3717,12.3233,12.5998,10
-prefill,d256 L6 H4 ctx256 w0,ms,gpu-naive,e2e,1,128,22.178800000000003,21.9823,22.4691,10
-prefill,d256 L6 H4 ctx256 w0,ms,gpu-naive,e2e,1,256,43.568250000000006,43.4897,43.6636,10
-prefill,d256 L6 H4 ctx256 w0,ms,gpu-opt,e2e,1,32,1.9389949999999998,1.905,2.04738,10
-prefill,d256 L6 H4 ctx256 w0,ms,gpu-opt,e2e,1,128,2.66965,2.63923,2.7147,10
-prefill,d256 L6 H4 ctx256 w0,ms,gpu-opt,e2e,1,256,4.319005000000001,4.26475,4.3424,10
+prefill,d256 L6 H4 ctx256 w0,ms,cpu-mt,e2e,4,32,67.70249999999999,66.0935,75.6529,10
+prefill,d256 L6 H4 ctx256 w0,ms,cpu-mt,e2e,4,128,275.2445,260.13,285.318,10
+prefill,d256 L6 H4 ctx256 w0,ms,cpu-mt,e2e,4,256,669.26,557.743,826.041,10
+prefill,d256 L6 H4 ctx256 w0,ms,cpu-seq,e2e,1,32,74.3519,72.0638,82.8829,10
+prefill,d256 L6 H4 ctx256 w0,ms,cpu-seq,e2e,1,128,310.5715,303.007,343.877,10
+prefill,d256 L6 H4 ctx256 w0,ms,cpu-seq,e2e,1,256,781.194,636.897,839.279,10
+prefill,d256 L6 H4 ctx256 w0,ms,gpu-naive,e2e,1,32,11.88785,11.885,12.4218,10
+prefill,d256 L6 H4 ctx256 w0,ms,gpu-naive,e2e,1,128,21.834899999999998,21.8185,21.9666,10
+prefill,d256 L6 H4 ctx256 w0,ms,gpu-naive,e2e,1,256,43.88120000000001,43.8408,43.9178,10
+prefill,d256 L6 H4 ctx256 w0,ms,gpu-opt,e2e,1,32,1.7468050000000002,1.71243,2.00845,10
+prefill,d256 L6 H4 ctx256 w0,ms,gpu-opt,e2e,1,128,1.96638,1.94604,1.98146,10
+prefill,d256 L6 H4 ctx256 w0,ms,gpu-opt,e2e,1,256,2.468175,2.43987,2.63406,10
+prefill,d512 L6 H8 ctx2048 w0,ms,cpu-mt,e2e,2,32,256.807,246.598,260.501,3
+prefill,d512 L6 H8 ctx2048 w0,ms,cpu-mt,e2e,2,128,1012.64,1009.07,1017.39,3
+prefill,d512 L6 H8 ctx2048 w0,ms,cpu-mt,e2e,2,512,4957.12,4371.3,5173.32,3
+prefill,d512 L6 H8 ctx2048 w0,ms,gpu-naive,e2e,1,32,23.20455,23.0209,34.4185,10
+prefill,d512 L6 H8 ctx2048 w0,ms,gpu-naive,e2e,1,128,84.16825,83.3287,84.6572,10
+prefill,d512 L6 H8 ctx2048 w0,ms,gpu-naive,e2e,1,512,331.605,331.548,331.676,10
+prefill,d512 L6 H8 ctx2048 w0,ms,gpu-naive,e2e,1,2048,1504.49,1496.87,1512.03,10
+prefill,d512 L6 H8 ctx2048 w0,ms,gpu-opt,e2e,1,32,3.20985,3.17378,3.23126,10
+prefill,d512 L6 H8 ctx2048 w0,ms,gpu-opt,e2e,1,128,4.03384,4.00394,4.07223,10
+prefill,d512 L6 H8 ctx2048 w0,ms,gpu-opt,e2e,1,512,10.67455,10.2221,11.1924,10
+prefill,d512 L6 H8 ctx2048 w0,ms,gpu-opt,e2e,1,2048,53.1234,52.3258,54.8429,10
+prefill,d768 L6 H12 ctx2048 w0,ms,cpu-mt,e2e,2,32,556.269,547.907,563.841,3
+prefill,d768 L6 H12 ctx2048 w0,ms,cpu-mt,e2e,2,128,2624.49,2562.53,3142.39,3
+prefill,d768 L6 H12 ctx2048 w0,ms,cpu-mt,e2e,2,512,10749.4,9845.98,11023.7,3
+prefill,d768 L6 H12 ctx2048 w0,ms,gpu-naive,e2e,1,32,48.0264,47.8125,55.7286,10
+prefill,d768 L6 H12 ctx2048 w0,ms,gpu-naive,e2e,1,128,183.9885,183.355,184.487,10
+prefill,d768 L6 H12 ctx2048 w0,ms,gpu-naive,e2e,1,512,777.6725,772.459,780.929,10
+prefill,d768 L6 H12 ctx2048 w0,ms,gpu-naive,e2e,1,2048,3519.045,3488.57,3543.4,10
+prefill,d768 L6 H12 ctx2048 w0,ms,gpu-opt,e2e,1,32,5.13186,5.07454,5.13799,10
+prefill,d768 L6 H12 ctx2048 w0,ms,gpu-opt,e2e,1,128,6.803485,6.6331,7.10111,10
+prefill,d768 L6 H12 ctx2048 w0,ms,gpu-opt,e2e,1,512,26.6337,25.769,29.6896,10
+prefill,d768 L6 H12 ctx2048 w0,ms,gpu-opt,e2e,1,2048,117.7775,117.098,120.755,10
 sample,top-p 0.9 vocab 1024,ms,cpu-mt,total,2,1,0.088379,0.083171,0.095934,10
 sample,top-p 0.9 vocab 1024,ms,cpu-mt,total,2,64,5.136315,4.82853,5.4693,10
 sample,top-p 0.9 vocab 1024,ms,cpu-seq,total,1,1,0.091895,0.055593,0.183585,10
 sample,top-p 0.9 vocab 1024,ms,cpu-seq,total,1,64,4.834,4.40561,5.39632,10
-sample,top-p 0.9 vocab 1024,ms,gpu-naive,e2e,1,1,0.13670549999999998,0.093372,0.188465,10
-sample,top-p 0.9 vocab 1024,ms,gpu-naive,e2e,1,64,5.20518,4.72787,6.42474,10
-sample,top-p 0.9 vocab 1024,ms,gpu-naive,kernel,1,1,0.11956800000000001,0.083616,0.169536,10
-sample,top-p 0.9 vocab 1024,ms,gpu-naive,kernel,1,64,5.13173,4.68915,6.36106,10
-sample,top-p 0.9 vocab 1024,ms,gpu-opt,e2e,1,1,0.096488,0.078728,0.12947,10
-sample,top-p 0.9 vocab 1024,ms,gpu-opt,e2e,1,64,0.1249015,0.103642,0.157827,10
-sample,top-p 0.9 vocab 1024,ms,gpu-opt,kernel,1,1,0.056096,0.048192,0.090976,10
-sample,top-p 0.9 vocab 1024,ms,gpu-opt,kernel,1,64,0.086016,0.077792,0.098272,10
+sample,top-p 0.9 vocab 1024,ms,gpu-naive,e2e,1,1,0.106922,0.09431,0.134626,10
+sample,top-p 0.9 vocab 1024,ms,gpu-naive,e2e,1,64,4.99301,4.67992,5.45034,10
+sample,top-p 0.9 vocab 1024,ms,gpu-naive,kernel,1,1,0.095664,0.083008,0.11968,10
+sample,top-p 0.9 vocab 1024,ms,gpu-naive,kernel,1,64,4.95632,4.65312,5.41664,10
+sample,top-p 0.9 vocab 1024,ms,gpu-opt,e2e,1,1,0.08016799999999999,0.072681,0.110972,10
+sample,top-p 0.9 vocab 1024,ms,gpu-opt,e2e,1,64,0.117658,0.104536,0.133137,10
+sample,top-p 0.9 vocab 1024,ms,gpu-opt,kernel,1,1,0.046736,0.043776,0.079872,10
+sample,top-p 0.9 vocab 1024,ms,gpu-opt,kernel,1,64,0.08068800000000001,0.077824,0.08336,10
 server,batch 1 metrics atomic,MB,gpu-opt,kv-cache,1,16,3.14573,3.14573,3.14573,1
-server,batch 1 metrics atomic,ms,gpu-opt,total-p50,1,16,1127.33,1127.33,1127.33,1
-server,batch 1 metrics atomic,ms,gpu-opt,total-p95,1,16,2087.76,2087.76,2087.76,1
-server,batch 1 metrics atomic,ms,gpu-opt,ttft-p50,1,16,1096.22,1096.22,1096.22,1
-server,batch 1 metrics atomic,ms,gpu-opt,ttft-p95,1,16,2056.85,2056.85,2056.85,1
-server,batch 1 metrics atomic,tokens/s,gpu-opt,throughput,1,16,1874.54,1874.54,1874.54,1
+server,batch 1 metrics atomic,ms,gpu-opt,total-p50,1,16,1066.34,1066.34,1066.34,1
+server,batch 1 metrics atomic,ms,gpu-opt,total-p95,1,16,2003.62,2003.62,2003.62,1
+server,batch 1 metrics atomic,ms,gpu-opt,ttft-p50,1,16,1035.87,1035.87,1035.87,1
+server,batch 1 metrics atomic,ms,gpu-opt,ttft-p95,1,16,1973.34,1973.34,1973.34,1
+server,batch 1 metrics atomic,tokens/s,gpu-opt,throughput,1,16,1976.3,1888.69,1980.4,10
 server,batch 16 metrics atomic,MB,gpu-opt,kv-cache,1,1,50.3316,50.3316,50.3316,1
 server,batch 16 metrics atomic,MB,gpu-opt,kv-cache,1,4,50.3316,50.3316,50.3316,1
 server,batch 16 metrics atomic,MB,gpu-opt,kv-cache,1,16,50.3316,50.3316,50.3316,2
-server,batch 16 metrics atomic,ms,gpu-opt,total-p50,1,1,41.9185,41.9185,41.9185,1
-server,batch 16 metrics atomic,ms,gpu-opt,total-p50,1,4,156.057,156.057,156.057,1
-server,batch 16 metrics atomic,ms,gpu-opt,total-p50,1,16,396.00149999999996,393.531,398.472,2
-server,batch 16 metrics atomic,ms,gpu-opt,total-p95,1,1,46.4731,46.4731,46.4731,1
-server,batch 16 metrics atomic,ms,gpu-opt,total-p95,1,4,157.33,157.33,157.33,1
-server,batch 16 metrics atomic,ms,gpu-opt,total-p95,1,16,624.1585,623.445,624.872,2
-server,batch 16 metrics atomic,ms,gpu-opt,ttft-p50,1,1,7.25035,7.25035,7.25035,1
-server,batch 16 metrics atomic,ms,gpu-opt,ttft-p50,1,4,19.472,19.472,19.472,1
-server,batch 16 metrics atomic,ms,gpu-opt,ttft-p50,1,16,252.39100000000002,252.262,252.52,2
-server,batch 16 metrics atomic,ms,gpu-opt,ttft-p95,1,1,11.6187,11.6187,11.6187,1
-server,batch 16 metrics atomic,ms,gpu-opt,ttft-p95,1,4,35.6026,35.6026,35.6026,1
-server,batch 16 metrics atomic,ms,gpu-opt,ttft-p95,1,16,497.38649999999996,497.26,497.513,2
-server,batch 16 metrics atomic,tokens/s,gpu-opt,throughput,1,1,6070.35,6070.35,6070.35,1
-server,batch 16 metrics atomic,tokens/s,gpu-opt,throughput,1,4,6515.32,6515.32,6515.32,1
-server,batch 16 metrics atomic,tokens/s,gpu-opt,throughput,1,16,6551.015,6547.39,6554.64,2
+server,batch 16 metrics atomic,ms,gpu-opt,total-p50,1,1,40.4955,40.4955,40.4955,1
+server,batch 16 metrics atomic,ms,gpu-opt,total-p50,1,4,150.007,150.007,150.007,1
+server,batch 16 metrics atomic,ms,gpu-opt,total-p50,1,16,384.2235,383.953,384.494,2
+server,batch 16 metrics atomic,ms,gpu-opt,total-p95,1,1,42.202,42.202,42.202,1
+server,batch 16 metrics atomic,ms,gpu-opt,total-p95,1,4,150.851,150.851,150.851,1
+server,batch 16 metrics atomic,ms,gpu-opt,total-p95,1,16,614.0005000000001,612.988,615.013,2
+server,batch 16 metrics atomic,ms,gpu-opt,ttft-p50,1,1,5.79052,5.79052,5.79052,1
+server,batch 16 metrics atomic,ms,gpu-opt,ttft-p50,1,4,16.4317,16.4317,16.4317,1
+server,batch 16 metrics atomic,ms,gpu-opt,ttft-p50,1,16,247.4195,244.798,250.041,2
+server,batch 16 metrics atomic,ms,gpu-opt,ttft-p95,1,1,8.07262,8.07262,8.07262,1
+server,batch 16 metrics atomic,ms,gpu-opt,ttft-p95,1,4,30.3416,30.3416,30.3416,1
+server,batch 16 metrics atomic,ms,gpu-opt,ttft-p95,1,16,480.701,479.941,481.461,2
+server,batch 16 metrics atomic,tokens/s,gpu-opt,throughput,1,1,6278.0,6001.62,6319.51,10
+server,batch 16 metrics atomic,tokens/s,gpu-opt,throughput,1,4,6804.695,6723.53,6818.44,10
+server,batch 16 metrics atomic,tokens/s,gpu-opt,throughput,1,16,6739.835,6517.81,6829.59,20
 server,batch 16 metrics mutex,MB,gpu-opt,kv-cache,1,1,50.3316,50.3316,50.3316,1
 server,batch 16 metrics mutex,MB,gpu-opt,kv-cache,1,4,50.3316,50.3316,50.3316,1
 server,batch 16 metrics mutex,MB,gpu-opt,kv-cache,1,16,50.3316,50.3316,50.3316,1
-server,batch 16 metrics mutex,ms,gpu-opt,total-p50,1,1,41.606,41.606,41.606,1
-server,batch 16 metrics mutex,ms,gpu-opt,total-p50,1,4,156.23,156.23,156.23,1
-server,batch 16 metrics mutex,ms,gpu-opt,total-p50,1,16,398.123,398.123,398.123,1
-server,batch 16 metrics mutex,ms,gpu-opt,total-p95,1,1,42.1441,42.1441,42.1441,1
-server,batch 16 metrics mutex,ms,gpu-opt,total-p95,1,4,158.372,158.372,158.372,1
-server,batch 16 metrics mutex,ms,gpu-opt,total-p95,1,16,624.203,624.203,624.203,1
-server,batch 16 metrics mutex,ms,gpu-opt,ttft-p50,1,1,6.0447,6.0447,6.0447,1
-server,batch 16 metrics mutex,ms,gpu-opt,ttft-p50,1,4,19.3822,19.3822,19.3822,1
-server,batch 16 metrics mutex,ms,gpu-opt,ttft-p50,1,16,252.468,252.468,252.468,1
-server,batch 16 metrics mutex,ms,gpu-opt,ttft-p95,1,1,9.44163,9.44163,9.44163,1
-server,batch 16 metrics mutex,ms,gpu-opt,ttft-p95,1,4,35.6279,35.6279,35.6279,1
-server,batch 16 metrics mutex,ms,gpu-opt,ttft-p95,1,16,497.499,497.499,497.499,1
-server,batch 16 metrics mutex,tokens/s,gpu-opt,throughput,1,1,6096.91,6096.91,6096.91,1
-server,batch 16 metrics mutex,tokens/s,gpu-opt,throughput,1,4,6537.44,6537.44,6537.44,1
-server,batch 16 metrics mutex,tokens/s,gpu-opt,throughput,1,16,6530.46,6530.46,6530.46,1
+server,batch 16 metrics mutex,ms,gpu-opt,total-p50,1,1,40.1765,40.1765,40.1765,1
+server,batch 16 metrics mutex,ms,gpu-opt,total-p50,1,4,150.15,150.15,150.15,1
+server,batch 16 metrics mutex,ms,gpu-opt,total-p50,1,16,381.117,381.117,381.117,1
+server,batch 16 metrics mutex,ms,gpu-opt,total-p95,1,1,40.6684,40.6684,40.6684,1
+server,batch 16 metrics mutex,ms,gpu-opt,total-p95,1,4,150.735,150.735,150.735,1
+server,batch 16 metrics mutex,ms,gpu-opt,total-p95,1,16,599.922,599.922,599.922,1
+server,batch 16 metrics mutex,ms,gpu-opt,ttft-p50,1,1,4.83953,4.83953,4.83953,1
+server,batch 16 metrics mutex,ms,gpu-opt,ttft-p50,1,4,16.2282,16.2282,16.2282,1
+server,batch 16 metrics mutex,ms,gpu-opt,ttft-p50,1,16,239.479,239.479,239.479,1
+server,batch 16 metrics mutex,ms,gpu-opt,ttft-p95,1,1,8.02629,8.02629,8.02629,1
+server,batch 16 metrics mutex,ms,gpu-opt,ttft-p95,1,4,30.3325,30.3325,30.3325,1
+server,batch 16 metrics mutex,ms,gpu-opt,ttft-p95,1,16,474.056,474.056,474.056,1
+server,batch 16 metrics mutex,tokens/s,gpu-opt,throughput,1,1,6308.5,6237.44,6364.06,10
+server,batch 16 metrics mutex,tokens/s,gpu-opt,throughput,1,4,6801.235000000001,6763.92,6819.46,10
+server,batch 16 metrics mutex,tokens/s,gpu-opt,throughput,1,16,6816.605,6809.18,6825.84,10
 server,batch 4 metrics atomic,MB,gpu-opt,kv-cache,1,16,12.5829,12.5829,12.5829,1
-server,batch 4 metrics atomic,ms,gpu-opt,total-p50,1,16,357.409,357.409,357.409,1
-server,batch 4 metrics atomic,ms,gpu-opt,total-p95,1,16,661.1,661.1,661.1,1
-server,batch 4 metrics atomic,ms,gpu-opt,ttft-p50,1,16,320.35,320.35,320.35,1
-server,batch 4 metrics atomic,ms,gpu-opt,ttft-p95,1,16,622.822,622.822,622.822,1
-server,batch 4 metrics atomic,tokens/s,gpu-opt,throughput,1,16,6168.18,6168.18,6168.18,1
+server,batch 4 metrics atomic,ms,gpu-opt,total-p50,1,16,349.753,349.753,349.753,1
+server,batch 4 metrics atomic,ms,gpu-opt,total-p95,1,16,639.531,639.531,639.531,1
+server,batch 4 metrics atomic,ms,gpu-opt,ttft-p50,1,16,314.271,314.271,314.271,1
+server,batch 4 metrics atomic,ms,gpu-opt,ttft-p95,1,16,605.298,605.298,605.298,1
+server,batch 4 metrics atomic,tokens/s,gpu-opt,throughput,1,16,6291.57,6107.35,6400.48,10
 server,batch 64 metrics atomic,MB,gpu-opt,kv-cache,1,16,201.327,201.327,201.327,1
-server,batch 64 metrics atomic,ms,gpu-opt,total-p50,1,16,294.157,294.157,294.157,1
-server,batch 64 metrics atomic,ms,gpu-opt,total-p95,1,16,295.47,295.47,295.47,1
-server,batch 64 metrics atomic,ms,gpu-opt,ttft-p50,1,16,73.9311,73.9311,73.9311,1
-server,batch 64 metrics atomic,ms,gpu-opt,ttft-p95,1,16,136.863,136.863,136.863,1
-server,batch 64 metrics atomic,tokens/s,gpu-opt,throughput,1,16,13798.8,13798.8,13798.8,1
+server,batch 64 metrics atomic,ms,gpu-opt,total-p50,1,16,274.837,274.837,274.837,1
+server,batch 64 metrics atomic,ms,gpu-opt,total-p95,1,16,276.982,276.982,276.982,1
+server,batch 64 metrics atomic,ms,gpu-opt,ttft-p50,1,16,62.5235,62.5235,62.5235,1
+server,batch 64 metrics atomic,ms,gpu-opt,ttft-p95,1,16,116.583,116.583,116.583,1
+server,batch 64 metrics atomic,tokens/s,gpu-opt,throughput,1,16,14812.55,14719.4,14850.0,10

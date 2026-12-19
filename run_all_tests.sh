@@ -16,7 +16,11 @@ ctest --test-dir build --output-on-failure
 echo "== ThreadSanitizer: the server with the CPU engine =="
 cmake -S . -B build-tsan -DENABLE_TSAN=ON -DCMAKE_BUILD_TYPE=Debug > /dev/null
 cmake --build build-tsan -j "$JOBS" --target test_server
-TSAN_OPTIONS="halt_on_error=1" ./build-tsan/test_server
+# setarch -R turns ASLR off for this run: with the high-entropy ASLR of newer kernels TSan stops with
+# "FATAL: ThreadSanitizer: unexpected memory mapping" before the test starts
+NOASLR=""
+if command -v setarch > /dev/null 2>&1; then NOASLR="setarch $(uname -m) -R"; fi
+TSAN_OPTIONS="halt_on_error=1" $NOASLR ./build-tsan/test_server
 
 if command -v nvcc > /dev/null 2>&1 && nvidia-smi > /dev/null 2>&1; then
   echo "== GPU build =="

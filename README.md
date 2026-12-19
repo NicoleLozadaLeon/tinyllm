@@ -10,7 +10,7 @@ Un modelo de lenguaje chico, entrenado con PyTorch (`reference/`), que se ejecut
 Enlaces:
 
 - Informe de benchmarks: [`report/report.pdf`](report/report.pdf)
-- Video de la demo (3 min): VIDEO_LINK_PENDING
+- Video de la demo (2 min): [Google Drive](https://drive.google.com/file/d/1r_8okDctiEDyTF4cbdYU8oKkXij7anEl/view?usp=sharing). Es la celda H13 corrida dos veces con 8 clientes a la vez: primero con batch 1 y luego con batch 8. Las líneas `[metrics]` muestran en vivo las requests en cola y en curso; el throughput sube de 1832 a 3831 tokens/s y las 16 requests se responden una sola vez (`PASS`).
 
 ## Resultados principales
 

@@ -20,6 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+OUR_RANGES = {"tokenize", "prefill", "decode", "sample"}   # the NVTX ranges of our server
 COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 
 
@@ -110,23 +111,29 @@ def main():
     p.add_argument("png")
     p.add_argument("--title", default="")
     p.add_argument("--zoom-ms", type=float, default=2.0, help="length of the zoomed panel")
+    p.add_argument("--span", choices=["auto", "kernels"], default="auto",
+                   help="auto: our NVTX ranges if any, else the kernel span; kernels: always the kernel span")
     a = p.parse_args()
 
     data = load(a.sqlite)
-    if data["nvtx"]:   # the request: from the first to the last NVTX range
-        lo = min(s for s, _, _ in data["nvtx"])
-        hi = max(e for _, e, _ in data["nvtx"])
-    elif data["kernel"]:   # no NVTX (e.g. PyTorch): from the first to the last kernel
+    # the window: from the first to the last of OUR NVTX ranges. PyTorch emits NVTX ranges of its own
+    # while it starts (none of these names), so for a PyTorch profile the window is the kernel span.
+    ours = [r for r in data["nvtx"] if r[2] in OUR_RANGES]
+    if ours and a.span != "kernels":
+        lo = min(s for s, _, _ in ours)
+        hi = max(e for _, e, _ in ours)
+    elif data["kernel"]:
         lo = min(s for s, _, _ in data["kernel"])
         hi = max(e for _, e, _ in data["kernel"])
     else:
-        raise SystemExit("no NVTX ranges and no kernels in the profile")
+        raise SystemExit("no NVTX ranges of ours and no kernels in the profile")
+    by_nvtx = bool(ours) and a.span != "kernels"
     window = hi - lo
     kern = union_length(data["kernel"], lo, hi)
     copy = union_length(data["copy"], lo, hi)
     busy = union_length(data["kernel"] + data["copy"], lo, hi)
     launches = sum(1 for s, e, n in data["api"] if lo <= s <= hi and "Launch" in n)
-    print(f"{a.title}: window {window / 1e6:.2f} ms ({'first to last NVTX range' if data['nvtx'] else 'first to last kernel'})")
+    print(f"{a.title}: window {window / 1e6:.2f} ms ({'first to last NVTX range of ours' if by_nvtx else 'first to last kernel'})")
     print(f"  GPU in kernels {kern / window:6.1%}  in copies {copy / window:6.1%}  idle {1 - busy / window:6.1%}")
     print(f"  kernel launches in the window: {launches}")
 
@@ -138,7 +145,10 @@ def main():
     color_of = lambda n: COLORS[top.index(n)] if n in top else "#c8c8c8"  # noqa: E731
 
     decode = [r for r in data["nvtx"] if r[2] == "decode"]
-    zlo = decode[len(decode) // 2][0] if decode else lo + (hi - lo) // 2
+    # no decode ranges (PyTorch): start at the kernel a quarter of the way in; in bench_torch S1 (decode) runs
+    # first and has most of the kernels, so that lands in decode
+    kernels = sorted(data["kernel"])
+    zlo = decode[len(decode) // 2][0] if decode else kernels[len(kernels) // 4][0]
     zhi = min(hi, zlo + int(a.zoom_ms * 1e6))
 
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 5.6))

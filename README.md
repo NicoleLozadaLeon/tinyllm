@@ -56,7 +56,7 @@ bash run_all_tests.sh                                                  # build d
 | `tools/` | `get_corpus.py` (descarga del corpus), `plots.py`, `scoreboard.py`, `nsys_timeline.py` (figura del timeline de Nsight Systems a partir del export `.sqlite`), `env.sh` |
 | `notebooks/` | `make_notebook.py` genera el notebook de Colab `tinyllm_colab.ipynb` |
 | `results/` | archivos CSV de las mediciones |
-| `report/` | informe (`report.pdf`), figuras y fuentes del informe (`src/`) |
+| `report/` | informe (`report.pdf`), figuras generadas por `tools/plots.py` y tabla del scoreboard (`scoreboard.md`), generadas por la celda H11 |
 
 ## Reproducir en Colab
 
